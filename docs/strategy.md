@@ -179,6 +179,11 @@ host (macOS)                        Docker VM (Rancher Desktop)
   - iron-proxy (Apache-2.0) is the candidate replacement for both. It has
     a single maintainer and no threat model, so evaluate it in a spike and
     let the conformance suite decide.
+  - X05-proxy-choice: iron-proxy in MITM mode passed all 19 draft cases,
+    and Squid + Caddy passed 17. Without TLS interception Squid can't
+    refuse a Host that doesn't match the SNI (an M2 requirement).
+    iron-proxy runs open when its policy has no allowlist. The
+    maintainer has not decided yet, so Squid + Caddy stays the baseline.
   - Never write our own proxy.
 - **Agent profile.** One small declarative file holds everything specific
   to OpenCode:
