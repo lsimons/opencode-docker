@@ -157,11 +157,12 @@ dropped in favour of the two filesystem diffs above.
 
   The `hardening-baseline` spec should state which tmpfs mounts are
   `exec`, and why. The conformance suite checks the mount flags.
-- **Maintainer decision: exec tmpfs or degraded mode.** The `exec` tmpfs
-  mounts allow running files that the agent writes itself. The workspace
-  already allows that, so they add no capability. Keeping `noexec` also
-  works, with the two degradations in finding 2. Under fail-closed, the
-  stricter `noexec` stays the default until the maintainer chooses.
+- **Maintainer decision (2027-01-01): exec tmpfs.** `XDG_CACHE_HOME`
+  and the dedicated `TMPDIR` tmpfs are mounted `exec`, so the file
+  watcher and the pty helper work. These mounts let the agent run files
+  it writes itself. The workspace already allows that, so they add no
+  capability. `/tmp` and `XDG_CONFIG_HOME` stay `noexec`. The degraded
+  `noexec` mode in finding 2 is not used.
 - **`session-state` spec.**
   - Run OpenCode with `--standalone` (private server mode). Without it,
     a persistent volume makes every start about 5 s slower.
