@@ -221,7 +221,10 @@ Each spike answers one question with a yes or no:
 2. Rex → `docker compose run` TTY. Do keys, resize and the `Ctrl+X` leader
    work?
 3. A read-only root filesystem plus tmpfs with OpenCode's SQLite state on
-   a named volume. Does it work, and is it fast enough?
+   a named volume. Does it work, and is it fast enough? Answered: yes, with
+   conditions ([X03](spikes/X03-readonly-rootfs-state.md)): exec on the
+   cache and `TMPDIR` tmpfs or a degraded mode, `--standalone`, and the
+   launcher enforces one session per volume.
 4. Is Docker 28+ `gateway_mode_ipv4=isolated` available on Rancher
    Desktop? Is the host reachable any other way?
 5. Squid+Caddy vs iron-proxy. Which passes the draft proxy cases with less
@@ -234,11 +237,14 @@ Each spike answers one question with a yes or no:
   - hardening baseline: no caps, `no-new-privileges`, non-root,
     read-only rootfs, pids/memory limits, `--init`;
   - one persistent state volume and `--ephemeral`;
-  - private server mode (the shared OpenCode service disabled);
+  - private server mode (the shared OpenCode service disabled,
+    `--standalone`; with a persistent volume the shared service adds
+    about 5 s to every start, X03);
   - the terminal attached with `docker compose run --rm`, with a
     launcher-owned `detachKeys` so OpenCode's `Ctrl+P` isn't swallowed
     (X02-rex-tty);
-  - one session per state volume, refused otherwise;
+  - one session per state volume, refused otherwise (OpenCode doesn't
+    refuse a second instance itself, so the launcher does; X03);
   - the LiteLLM key fetched from 1Password by the launcher (the dotfiles
     pattern) and held only by the sidecar.
 - `.git/hooks` and `.git/config` mounted read-only (upstream

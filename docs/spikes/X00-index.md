@@ -13,7 +13,7 @@ These are milestone M0 of docs/strategy.md.
 |----|-------------|--------|
 | X01-internal-network-model-route | OpenCode on an internal network with only a model route | Open |
 | [X02-rex-tty](X02-rex-tty.md) | Rex TTY through `docker compose run` | Answered: yes, with launcher-owned `detachKeys` |
-| X03-readonly-rootfs-state | Read-only root filesystem with OpenCode state on a volume | Open |
+| [X03-readonly-rootfs-state](X03-readonly-rootfs-state.md) | Read-only root filesystem with OpenCode state on a volume | Answered: yes, with conditions |
 | [X04-isolated-gateway](X04-isolated-gateway.md) | Host isolation on Rancher Desktop | Answered: yes, with conditions |
 | X05-proxy-choice | Squid + Caddy or iron-proxy | Open |
 
@@ -29,7 +29,8 @@ These are milestone M0 of docs/strategy.md.
 - **X03-readonly-rootfs-state: Read-only root filesystem with OpenCode
   state on a volume.** Does OpenCode work with a read-only root
   filesystem plus tmpfs, and its SQLite state on a named volume, and is
-  it fast enough?
+  it fast enough? *Answered:* yes, with conditions
+  ([X03-readonly-rootfs-state](X03-readonly-rootfs-state.md)).
 - **X04-isolated-gateway: Host isolation on Rancher Desktop.** Is Docker
   28+ `gateway_mode_ipv4=isolated` available on Rancher Desktop, and is
   the host reachable from the agent container any other way?
