@@ -1,0 +1,4 @@
+x04-plain br-e662e9ad9952: br-e662e9ad9952  DOWN           172.21.0.1/16 
+x04-iso br-033a7ede73d6: br-033a7ede73d6  DOWN           
+x04-plain6 br-8dce3b646469: br-8dce3b646469  DOWN           172.23.0.1/16 fd8a:8d20:a8f5::1/64 
+x04-iso6 br-a0e8872f5610: br-a0e8872f5610  DOWN           

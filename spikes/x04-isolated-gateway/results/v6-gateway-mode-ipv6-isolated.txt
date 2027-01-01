@@ -1,0 +1,20 @@
+6b66d7a7267110c398b04d9ac22934b5356086eaa2b4f336416a1d294f4b49c2
+== x04-iso6 opts={"com.docker.network.bridge.gateway_mode_ipv4":"isolated","com.docker.network.bridge.gateway_mode_ipv6":"isolated"} bridge br-be424240660d
+bridge disable_ipv6=1
+disable_ipv6(eth0)                                   | 0
+ipv6 addr                                            | fd8a:8d20:a8f5::2/64 fe80::3415:b9ff:fe4d:1c05/64 
+ipv6 routes                                          | fd8a:8d20:a8f5::/64 dev eth0  metric 256 ;fe80::/64 dev eth0  metric 256 ;
+ff02::1/ff02::2 responders                           | fe80::3415:b9ff:fe4d:1c05 fe80::bc6a:2aff:fe3a:af0b
+get [fe80::bc6a:2aff:fe3a:af0b%eth0]:18404 (VM listener?) | no response
+tcp [fe80::bc6a:2aff:fe3a:af0b%eth0]:22 (VM sshd?)   | FAIL ()
+== x04-iso46 opts={"com.docker.network.bridge.gateway_mode_ipv4":"isolated","com.docker.network.bridge.gateway_mode_ipv6":"isolated"} bridge br-6b66d7a72671
+558: br-6b66d7a72671: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
+    inet6 fe80::1864:37ff:fe99:6c45/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+bridge disable_ipv6=0
+disable_ipv6(eth0)                                   | 0
+ipv6 addr                                            | fe80::4072:f7ff:fedf:179/64 
+ipv6 routes                                          | fe80::/64 dev eth0  metric 256 ;
+ff02::1/ff02::2 responders                           | fe80::1864:37ff:fe99:6c45 fe80::4072:f7ff:fedf:179
+get [fe80::1864:37ff:fe99:6c45%eth0]:18404 (VM listener?) | no response
+tcp [fe80::1864:37ff:fe99:6c45%eth0]:22 (VM sshd?)   | OPEN

@@ -1,0 +1,2 @@
+sh: line 0: can't create /proc/sys/net/ipv6/conf/eth0/disable_ipv6: Read-only file system
+self-enable ipv6 rc=1 now=1

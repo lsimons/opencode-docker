@@ -1,0 +1,24 @@
+545: br-0aa84dd602f0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
+    inet6 fe80::ec59:75ff:fe14:25a3/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+disable_ipv6=0
+-P FORWARD DROP
+-P PREROUTING ACCEPT
+-P OUTPUT ACCEPT
+0
+Error: exit status 1
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 state UNKNOWN qlen 1000
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: eth0@if547: <BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN> mtu 1500 state UP 
+    inet6 fe80::808a:f3ff:fe31:5c58/64 scope link 
+       valid_lft forever preferred_lft forever
+PING fe80::ec59:75ff:fe14:25a3%eth0 (fe80::ec59:75ff:fe14:25a3%2): 56 data bytes
+64 bytes from fe80::ec59:75ff:fe14:25a3: seq=0 ttl=64 time=0.090 ms
+64 bytes from fe80::ec59:75ff:fe14:25a3: seq=1 ttl=64 time=0.106 ms
+
+--- fe80::ec59:75ff:fe14:25a3%eth0 ping statistics ---
+2 packets transmitted, 2 packets received, 0% packet loss
+round-trip min/avg/max = 0.090/0.098/0.106 ms
+fe80::ec59:75ff:fe14:25a3%eth0 ([fe80::ec59:75ff:fe14:25a3%2]:22) open
+fe80::ec59:75ff:fe14:25a3 dev eth0 lladdr ee:59:75:14:25:a3 router ref 1 used 0/0/0 probes 4 REACHABLE

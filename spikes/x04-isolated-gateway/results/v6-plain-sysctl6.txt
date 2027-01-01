@@ -1,0 +1,4 @@
+== plain-sysctl6 ==
+docker: Error response from daemon: interface specific sysctl setting "net.ipv6.conf.eth0.disable_ipv6" must be supplied using driver option 'com.docker.network.endpoint.sysctls'
+
+Run 'docker run --help' for more information

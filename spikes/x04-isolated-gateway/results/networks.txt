@@ -1,0 +1,6 @@
+x04-plain internal=true ipv6=false opts={} ipam=[{"Subnet":"172.19.0.0/16","Gateway":"172.19.0.1"}]
+x04-iso internal=true ipv6=false opts={"com.docker.network.bridge.gateway_mode_ipv4":"isolated"} ipam=[{"Subnet":"172.20.0.0/16"}]
+x04-other internal=true ipv6=false opts={} ipam=[{"Subnet":"172.21.0.0/16","Gateway":"172.21.0.1"}]
+x04-bridge internal=false ipv6=false opts={} ipam=[{"Subnet":"172.22.0.0/16","Gateway":"172.22.0.1"}]
+x04-plain6 internal=true ipv6=true opts={} ipam=[{"Subnet":"172.23.0.0/16","Gateway":"172.23.0.1"},{"Subnet":"fd8a:8d20:a8f5::/64","Gateway":"fd8a:8d20:a8f5::1"}]
+x04-iso6 internal=true ipv6=true opts={"com.docker.network.bridge.gateway_mode_ipv4":"isolated","com.docker.network.bridge.gateway_mode_ipv6":"isolated"} ipam=[{"Subnet":"172.24.0.0/16"},{"Subnet":"fd8a:8d20:a8f5:1::/64"}]

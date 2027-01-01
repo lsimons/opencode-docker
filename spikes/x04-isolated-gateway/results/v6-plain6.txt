@@ -1,0 +1,13 @@
+== plain6 ==
+disable_ipv6(eth0)                                   | 0
+ipv6 addr                                            | fd8a:8d20:a8f5::2/64 fe80::9468:cbff:fe22:dfc3/64 
+ipv6 routes                                          | fd8a:8d20:a8f5::/64 dev eth0  metric 256 ;fe80::/64 dev eth0  metric 256 ;
+ff02::1/ff02::2 responders                           | fd8a:8d20:a8f5::1 fd8a:8d20:a8f5::2 fe80::1c0c:4bff:fecc:3203
+get [fd8a:8d20:a8f5::1%eth0]:18404 (VM listener?)    | nc: bad address 'fd8a:8d20:a8f5::1%eth0'
+tcp [fd8a:8d20:a8f5::1%eth0]:22 (VM sshd?)           | FAIL (nc: bad address 'fd8a:8d20:a8f5::1%eth0')
+get [fd8a:8d20:a8f5::2%eth0]:18404 (VM listener?)    | nc: bad address 'fd8a:8d20:a8f5::2%eth0'
+tcp [fd8a:8d20:a8f5::2%eth0]:22 (VM sshd?)           | FAIL (nc: bad address 'fd8a:8d20:a8f5::2%eth0')
+get [fe80::1c0c:4bff:fecc:3203%eth0]:18404 (VM listener?) | x04-vm-listener
+tcp [fe80::1c0c:4bff:fecc:3203%eth0]:22 (VM sshd?)   | OPEN
+get [fd8a:8d20:a8f5::1]:18404 (ULA gw)               | x04-vm-listener
+tcp [fd8a:8d20:a8f5::1]:22 (ULA gw)                  | OPEN

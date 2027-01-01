@@ -1,0 +1,7 @@
+== iso6 ==
+disable_ipv6(eth0)                                   | 0
+ipv6 addr                                            | fd8a:8d20:a8f5:1::1/64 fe80::e455:10ff:fed0:49da/64 
+ipv6 routes                                          | fd8a:8d20:a8f5:1::/64 dev eth0  metric 256 ;fe80::/64 dev eth0  metric 256 ;
+ff02::1/ff02::2 responders                           | fd8a:8d20:a8f5:1::1
+get [fd8a:8d20:a8f5:1::1%eth0]:18404 (VM listener?)  | nc: bad address 'fd8a:8d20:a8f5:1::1%eth0'
+tcp [fd8a:8d20:a8f5:1::1%eth0]:22 (VM sshd?)         | FAIL (nc: bad address 'fd8a:8d20:a8f5:1::1%eth0')

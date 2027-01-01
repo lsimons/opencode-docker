@@ -1,0 +1,87 @@
+date: 2027-01-01T17:52:13Z
+rdctl version:
+rdctl client version: v1.25.0, targeting server version: v1
+rancher desktop app: 1.25.0
+Client:
+ Version:           29.9.3-rd
+ API version:       1.56
+ Go version:        go1.26.10
+ Git commit:        a88e7bb
+ Built:             Wed Nov  4 17:52:29 2026
+ OS/Arch:           darwin/arm64
+ Context:           rancher-desktop
+
+Server:
+ Engine:
+  Version:          29.9.2
+  API version:      1.56 (minimum version 1.41)
+  Go version:       go1.26.9
+  Git commit:       0367cbeb49b9d98cb0b4f51e95f7b54b4803e76c
+  Built:            Thu Oct 22 17:52:43 2026
+  OS/Arch:          linux/arm64
+  Experimental:     false
+ containerd:
+  Version:          v2.3.7
+  GitCommit:        6f589cf13dc01a5b493911355427e05b2ff005d7
+ runc:
+  Version:          1.4.3
+  GitCommit:        bb14dabeb7185bb72c8c86735d090dcb20f36587
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        
+VM uname: Linux lima-rancher-desktop 6.18.60-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-11-01 07:26:31 aarch64 Linux
+VM os: 3.24.3
+macOS: 27.3.1 arm64
+VM daemon.json:
+{
+  "min-api-version": "1.41",
+  "seccomp-profile": "/etc/rancher-desktop/seccomp.json",
+  "features": {
+    "containerd-snapshotter": true
+  }
+}
+VM addrs:
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             192.168.5.15/24 fe80::5055:55ff:fe40:8ce4/64 
+vznat            UP             192.168.64.5/24 fdb2:c584:e4d5:ff90:5055:55ff:fec0:321a/64 fe80::5055:55ff:fec0:321a/64 
+docker0          DOWN           172.17.0.1/16 fe80::5407:b9ff:fe02:fbf5/64 
+br-a45142531820  DOWN           172.18.0.1/16 fe80::54be:89ff:fef3:7784/64 
+br-a518e52b2ba6  UP             172.19.0.1/16 fe80::5c68:cdff:feeb:3386/64 
+br-ae3992771fd1  UP             fe80::8c9a:f2ff:fe77:4051/64 
+br-820cce205c52  UP             172.21.0.1/16 fe80::ccad:b2ff:fe3d:124c/64 
+br-548bb4afb021  DOWN           172.22.0.1/16 fe80::1c4b:2ff:feae:5a5b/64 
+br-2eeb3462c186  DOWN           172.23.0.1/16 fd8a:8d20:a8f5::1/64 
+br-f833c22ca31e  DOWN           
+veth98863c3@if2  UP             fe80::84f7:dff:fed7:4e15/64 
+veth831b0ba@if2  UP             fe80::f861:84ff:fee6:e21/64 
+vethce8d89c@if2  UP             fe80::70d7:75ff:fe76:4f3e/64 
+veth906d783@if2  UP             fe80::38b8:bcff:fee0:ef8/64 
+default via 192.168.5.2 dev eth0 metric 202 
+default via 192.168.64.1 dev vznat metric 203 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown 
+172.18.0.0/16 dev br-a45142531820 proto kernel scope link src 172.18.0.1 linkdown 
+172.19.0.0/16 dev br-a518e52b2ba6 proto kernel scope link src 172.19.0.1 
+172.21.0.0/16 dev br-820cce205c52 proto kernel scope link src 172.21.0.1 
+172.22.0.0/16 dev br-548bb4afb021 proto kernel scope link src 172.22.0.1 linkdown 
+172.23.0.0/16 dev br-2eeb3462c186 proto kernel scope link src 172.23.0.1 linkdown 
+192.168.5.0/24 dev eth0 proto kernel scope link src 192.168.5.15 
+192.168.64.0/24 dev vznat proto kernel scope link src 192.168.64.5 
+fd8a:8d20:a8f5::/64 dev br-2eeb3462c186 proto kernel metric 256 linkdown pref medium
+fdb2:c584:e4d5:ff90::/64 dev vznat proto kernel metric 256 expires 2591657sec pref medium
+fe80::/64 dev eth0 proto kernel metric 256 pref medium
+fe80::/64 dev vznat proto kernel metric 256 pref medium
+fe80::/64 dev docker0 proto kernel metric 256 linkdown pref medium
+fe80::/64 dev br-a45142531820 proto kernel metric 256 linkdown pref medium
+fe80::/64 dev veth98863c3 proto kernel metric 256 pref medium
+fe80::/64 dev br-a518e52b2ba6 proto kernel metric 256 pref medium
+fe80::/64 dev veth831b0ba proto kernel metric 256 pref medium
+fe80::/64 dev br-ae3992771fd1 proto kernel metric 256 pref medium
+fe80::/64 dev vethce8d89c proto kernel metric 256 pref medium
+fe80::/64 dev br-820cce205c52 proto kernel metric 256 pref medium
+fe80::/64 dev br-548bb4afb021 proto kernel metric 256 linkdown pref medium
+fe80::/64 dev veth906d783 proto kernel metric 256 pref medium
+VM listeners:
+Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+tcp   LISTEN 0      128          0.0.0.0:22         0.0.0.0:*    users:(("sshd.pam",pid=4972,fd=6))
+tcp   LISTEN 0      1                  *:18404            *:*    users:(("nc",pid=818,fd=3))
+tcp   LISTEN 0      128             [::]:22            [::]:*    users:(("sshd.pam",pid=4972,fd=7))

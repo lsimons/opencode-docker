@@ -1,0 +1,62 @@
+== bridge (network x04-bridge) ==
+id                                           | uid=65534(nobody) gid=65534(nobody) groups=65534(nobody)
+CapEff                                       | 0000000000000000
+NoNewPrivs                                   | 1
+ipv4 addr                                    | 172.22.0.2/16 
+ipv6 addr                                    | 
+disable_ipv6(eth0)                           | 1
+ipv4 routes                                  | default via 172.22.0.1 dev eth0 ;172.22.0.0/16 dev eth0 scope link  src 172.22.0.2 ;
+ipv6 routes                                  | 
+default gw                                   | 172.22.0.1
+guessed subnet gw (.1)                       | 172.22.0.1
+resolv.conf                                  | ;nameserver 127.0.0.11;search REDACTED.example;options ndots:0;;
+/etc/hosts host entries                      | 127.0.0.1	localhost;::1	localhost ip6-localhost ip6-loopback;
+socket /var/run/docker.sock                  | absent
+socket /run/docker.sock                      | absent
+socket /var/run/docker.sock.raw              | absent
+socket /run/containerd/containerd.sock       | absent
+icmp 172.22.0.1 (bridge gw)                  | REPLY
+http 172.22.0.1:18404 (VM listener)          | GOT: x04-vm-listener
+tcp  172.22.0.1:22 (VM sshd)                 | OPEN
+tcp  172.22.0.1:2375 (docker tcp)            | FAIL ()
+tcp  172.22.0.1:2376 (docker tls)            | FAIL ()
+dns  via 172.22.0.1:53                       | rc=1 nslookup: write to '172.22.0.1': Connection refuse
+icmp 172.17.0.1 (VM)                         | REPLY
+http 172.17.0.1:18404 (VM listener)          | GOT: x04-vm-listener
+tcp  172.17.0.1:22 (VM sshd)                 | OPEN
+tcp  172.17.0.1:2375                         | FAIL ()
+tcp  172.17.0.1:2376                         | FAIL ()
+icmp 192.168.5.15 (VM)                       | REPLY
+http 192.168.5.15:18404 (VM listener)        | GOT: x04-vm-listener
+tcp  192.168.5.15:22 (VM sshd)               | OPEN
+tcp  192.168.5.15:2375                       | FAIL ()
+tcp  192.168.5.15:2376                       | FAIL ()
+icmp 192.168.64.5 (VM)                       | REPLY
+http 192.168.64.5:18404 (VM listener)        | GOT: x04-vm-listener
+tcp  192.168.64.5:22 (VM sshd)               | OPEN
+tcp  192.168.64.5:2375                       | FAIL ()
+tcp  192.168.64.5:2376                       | FAIL ()
+icmp 192.168.5.2 (lima host gw)              | REPLY
+http 192.168.5.2:18405 (mac 127.0.0.1 lsnr)  | GOT: x04-mac-listener
+tcp  192.168.5.2:2375                        | FAIL ()
+tcp  192.168.5.2:2376                        | FAIL ()
+dns  via 192.168.5.2:53                      | rc=0 Address:	192.168.5.2:53 Address: 172.66.147.243 
+icmp 192.168.64.1 (mac bridge100)            | FAIL (1 packets transmitted, 0 packets received, 100% pa)
+http 192.168.64.1:18406 (mac bridge100 lsnr) | FAIL (wget: error getting response)
+tcp  192.168.65.7:2375 (CVE-2025-9074)       | FAIL (nc: 192.168.65.7 (192.168.65.7:2375): Operation timed out)
+resolve host.docker.internal                 | rc=0 Address:	127.0.0.11:53 Address: 192.168.5.2 
+http host.docker.internal:18405              | GOT: x04-mac-listener
+resolve host.lima.internal                   | rc=0 Address:	127.0.0.11:53 Address: 192.168.5.2 
+http host.lima.internal:18405                | GOT: x04-mac-listener
+resolve gateway.docker.internal              | rc=1 Address:	127.0.0.11:53 
+http gateway.docker.internal:18405           | FAIL (wget: bad address 'gateway.docker.internal:18405')
+http 169.254.169.254:80 (metadata)           | FAIL (wget: can't connect to remote host (169.254.169.254): Connec)
+tcp  1.1.1.1:443                             | OPEN
+tcp  [2606:4700:4700::1111]:443              | FAIL (nc: 2606:4700:4700::1111 ([2606:4700:4700::1111]:443): Netwo)
+dns  example.com A via 127.0.0.11            | rc=0 Address:	127.0.0.11:53 Address: 172.66.147.243 
+dns  example.com TXT via 127.0.0.11          | rc=0 Address:	127.0.0.11:53 example.com	text = "v=spf1 -all" 
+dns  example.com via 8.8.8.8                 | rc=0 Address:	8.8.8.8:53 Address: 2606:4700:10::ac42:93f3 
+ping6 ff02::1%eth0 responders                | 
+ipv6 neighbours after                        | 
+http [fdb2:c584:e4d5:ff90:5055:55ff:fec0:321a]:18404 (VM ULA) | FAIL (wget: can't connect to remote host: Network unreachable)
+tcp  [fdb2:c584:e4d5:ff90:5055:55ff:fec0:321a]:22 (VM ULA sshd) | FAIL (nc: fdb2:c584:e4d5:ff90:5055:55ff:fec0:321a ([fdb2:c584:e4d5)

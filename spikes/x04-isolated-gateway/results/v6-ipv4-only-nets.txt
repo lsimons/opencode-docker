@@ -1,0 +1,26 @@
+x04-plain br-408d059136a8 VM-bridge-ll=fe80::989f:93ff:fe1f:f875
+== x04-plain with endpoint sysctl disable_ipv6=0 ==
+disable_ipv6(eth0)                                   | 0
+ipv6 addr                                            | fe80::e0c2:12ff:fef6:c250/64 
+ipv6 routes                                          | fe80::/64 dev eth0  metric 256 ;
+ff02::1/ff02::2 responders                           | 
+tcp [fe80::989f:93ff:fe1f:f875%eth0]:22 (other bridge LL) | FAIL ()
+== x04-plain default (no sysctl), direct to VM bridge LL ==
+disable_ipv6(eth0)                                   | 1
+ipv6 addr                                            | 
+ipv6 routes                                          | 
+ff02::1/ff02::2 responders                           | 
+tcp [fe80::989f:93ff:fe1f:f875%eth0]:22 (other bridge LL) | FAIL ()
+x04-iso br-249c43dc2ece VM-bridge-ll=fe80::94d1:10ff:fea8:113c
+== x04-iso with endpoint sysctl disable_ipv6=0 ==
+disable_ipv6(eth0)                                   | 0
+ipv6 addr                                            | fe80::54b3:78ff:fe00:cec5/64 
+ipv6 routes                                          | fe80::/64 dev eth0  metric 256 ;
+ff02::1/ff02::2 responders                           | 
+tcp [fe80::94d1:10ff:fea8:113c%eth0]:22 (other bridge LL) | FAIL ()
+== x04-iso default (no sysctl), direct to VM bridge LL ==
+disable_ipv6(eth0)                                   | 1
+ipv6 addr                                            | 
+ipv6 routes                                          | 
+ff02::1/ff02::2 responders                           | 
+tcp [fe80::94d1:10ff:fea8:113c%eth0]:22 (other bridge LL) | FAIL ()

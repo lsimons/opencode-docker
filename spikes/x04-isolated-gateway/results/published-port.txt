@@ -1,0 +1,9 @@
+mac localhost:18407 -> x04-published
+x04-plain addr=172.21.0.2/16 routes=172.21.0.0/16 dev eth0 scope link  src 172.21.0.2 ;
+  published :18407 via 172.21.0.1 -> wget: download timed out
+  published :18407 via 172.17.0.1 -> wget: can't connect to remote host (172.17.0.1): Network unreachable
+  published :18407 via 192.168.5.15 -> wget: can't connect to remote host (192.168.5.15): Network unreachable
+x04-iso addr=172.22.0.1/16 routes=172.22.0.0/16 dev eth0 scope link  src 172.22.0.1 ;
+  published :18407 via 172.22.0.1 -> wget: can't connect to remote host (172.22.0.1): Connection refused
+  published :18407 via 172.17.0.1 -> wget: can't connect to remote host (172.17.0.1): Network unreachable
+  published :18407 via 192.168.5.15 -> wget: can't connect to remote host (192.168.5.15): Network unreachable
