@@ -184,7 +184,9 @@ host (macOS)                        Docker VM (Rancher Desktop)
   to OpenCode:
   - its image;
   - its state directories (OpenCode uses four XDG directories);
-  - the hosts it needs;
+  - the hosts it needs (none beyond the model route for M1, with
+    `OPENCODE_DISABLE_MODELS_FETCH=1` and `OPENCODE_DISABLE_AUTOUPDATE=1`;
+    X01-internal-network-model-route);
   - its credential routes;
   - how its config is seeded.
 
@@ -218,6 +220,8 @@ Each spike answers one question with a yes or no:
 1. OpenCode 2.7 on an `--internal` network, with LiteLLM only through a
    Caddy route. Does it start and chat? Does it need `models.dev` or npm
    at runtime, and can that be turned off or baked into the image?
+   **Answered (X01):** yes. It needs neither with
+   `OPENCODE_DISABLE_MODELS_FETCH=1`; npm plugins must be baked at build.
 2. Rex → `docker compose run` TTY. Do keys, resize and the `Ctrl+X` leader
    work?
 3. A read-only root filesystem plus tmpfs with OpenCode's SQLite state on
