@@ -1,0 +1,26 @@
+== 1. persistence across container restart
+ses_d2d96b671ffey0qEUfJf2LfP6i	persist-probe	1/1/2027, 6:00:51 PM
+-- new container, same volume:
+ses_d2d96b671ffey0qEUfJf2LfP6i	persist-probe	1/1/2027, 6:00:51 PM
+== 2. two concurrent opencode serve on one volume
+-- a: running exit=0
+server listening on http://127.0.0.1:4096
+-- b: running exit=0
+server listening on http://127.0.0.1:4096
+-- lock/service files on the volume:
+-- fuser-style: which pids hold the db (from a)
+lrwx------ 1 agent agent 64 Jan  1 18:01 10 -> /home/agent/.local/share/opencode/opencode.db-shm
+lrwx------ 1 agent agent 64 Jan  1 18:00 8 -> /home/agent/.local/share/opencode/opencode.db
+lrwx------ 1 agent agent 64 Jan  1 18:01 9 -> /home/agent/.local/share/opencode/opencode.db-wal
+== 3. a second run while a is serving: writes from both containers
+[0m
+> build · big-pickle
+rc=0
+ses_d2d96786dffeFf3sSx2a5r0NdT	from-c	1/1/2027, 6:01:03 PM
+ses_d2d96b671ffey0qEUfJf2LfP6i	persist-probe	1/1/2027, 6:00:51 PM
+wal
+110
+== 4. can a launcher detect a live holder? flock on a lock file on the volume
+second-flock-rc=1
+after-holder-gone-rc=0
+-- docker-side detection: containers using the volume

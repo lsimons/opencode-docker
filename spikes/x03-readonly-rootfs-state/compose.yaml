@@ -1,0 +1,77 @@
+# X03 spike: throwaway. Project name x03.
+name: x03
+x-hardening: &hardening
+  image: x03-opencode:2.7.0
+  user: "1000:1000"
+  init: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 512
+  mem_limit: 2g
+  working_dir: /workspace
+  environment:
+    HOME: /home/agent
+    XDG_DATA_HOME: /home/agent/.local/share
+    XDG_STATE_HOME: /home/agent/.local/state
+    XDG_CONFIG_HOME: /home/agent/.config
+    XDG_CACHE_HOME: /home/agent/.cache
+  volumes:
+    - ws:/workspace
+
+services:
+  # Baseline: writable root, same hardening otherwise, state in container layer.
+  rw:
+    <<: *hardening
+
+  # Baseline 2: writable root, state on a named volume (isolates the ro-root cost).
+  rw-vol:
+    <<: *hardening
+    volumes:
+      - ws:/workspace
+      - state-rwvol:/home/agent/.local
+
+  # Read-only root; data+state on named volume; config+cache+tmp on tmpfs.
+  ro:
+    <<: *hardening
+    read_only: true
+    tmpfs:
+      - /tmp:rw,exec,nosuid,nodev,size=256m,mode=1777
+      - /home/agent/.cache:rw,exec,nosuid,nodev,size=512m,uid=1000,gid=1000,mode=0700
+      - /home/agent/.config:rw,nosuid,nodev,size=16m,uid=1000,gid=1000,mode=0700
+    volumes:
+      - ws:/workspace
+      - state:/home/agent/.local
+
+  # Same as ro but tmpfs with Docker's default-style noexec.
+  ro-noexec:
+    <<: *hardening
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=256m,mode=1777
+      - /home/agent/.cache:rw,noexec,nosuid,nodev,size=512m,uid=1000,gid=1000,mode=0700
+      - /home/agent/.config:rw,noexec,nosuid,nodev,size=16m,uid=1000,gid=1000,mode=0700
+    volumes:
+      - ws:/workspace
+      - state-noexec:/home/agent/.local
+
+  # Contrast only: state on a macOS bind mount (virtiofs), not a named volume.
+  ro-bind:
+    <<: *hardening
+    read_only: true
+    tmpfs:
+      - /tmp:rw,exec,nosuid,nodev,size=256m,mode=1777
+      - /home/agent/.cache:rw,exec,nosuid,nodev,size=512m,uid=1000,gid=1000,mode=0700
+      - /home/agent/.config:rw,nosuid,nodev,size=16m,uid=1000,gid=1000,mode=0700
+    volumes:
+      - ws:/workspace
+      - ${X03_BIND_DIR:-./.bind-state}:/home/agent/.local
+
+volumes:
+  ws:
+    name: x03-ws
+  state:
+    name: x03-state
+  state-noexec:
+    name: x03-state-noexec
+  state-rwvol:
+    name: x03-state-rwvol

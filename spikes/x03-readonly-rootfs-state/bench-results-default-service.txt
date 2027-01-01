@@ -1,0 +1,18 @@
+== rw
+  version  n=10 median=287ms min=277ms max=299ms
+  list     n=10 median=495ms min=470ms max=521ms
+  inner    per-call n=3 median=75ms min=73ms max=76ms
+  sqlite   500 fsync'd txns n=3 median=230ms min=226ms max=302ms
+  run      n=3 median=4594ms min=2452ms max=6344ms
+== ro
+  version  n=10 median=286ms min=247ms max=299ms
+  list     n=10 median=5539ms min=5467ms max=5566ms
+  inner    per-call n=3 median=318ms min=317ms max=318ms
+  sqlite   500 fsync'd txns n=3 median=299ms min=268ms max=303ms
+  run      n=3 median=6199ms min=1764ms max=6206ms
+== ro-bind
+  version  n=10 median=250ms min=234ms max=268ms
+  list     n=10 median=5555ms min=5480ms max=5690ms
+  inner    per-call n=3 median=322ms min=320ms max=337ms
+  sqlite   500 fsync'd txns n=3 median=101ms min=101ms max=102ms
+  run      n=3 median=5284ms min=3568ms max=6879ms
