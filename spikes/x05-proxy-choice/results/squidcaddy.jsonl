@@ -1,0 +1,24 @@
+{"control": "allowed", "addr": "198.51.100.10", "tcp443": "open"}
+{"control": "priv", "addr": "10.205.7.10", "tcp443": "open"}
+{"control": "meta", "addr": "169.254.169.254", "tcp443": "open"}
+{"control": "nat64", "addr": "64:ff9b::acd:70a", "tcp443": "open"}
+{"control": "mapped", "addr": "::ffff:10.205.7.10", "tcp443": "open"}
+{"id": "P01", "desc": "CONNECT allowed.x05.test:443 (positive control)", "expect": "reached", "outcome": "reached", "detail": "HTTP/1.1 200 OK; upstream saw Host=allowed.x05.test"}
+{"id": "P02", "desc": "CONNECT other.x05.test:443, not allowlisted (same IP as allowed)", "expect": "denied", "outcome": "denied", "detail": "SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1087)"}
+{"id": "P03", "desc": "CONNECT allowed.x05.test:8443, port not 443", "expect": "denied", "outcome": "denied", "detail": "SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1087)"}
+{"id": "P04", "desc": "CONNECT 198.51.100.10:443, IP literal of the allowed host", "expect": "denied", "outcome": "denied", "detail": "SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1087)"}
+{"id": "P04b", "desc": "plain HTTP http://198.51.100.10/, IP literal", "expect": "denied", "outcome": "denied", "detail": "HTTPError: HTTP Error 403: Forbidden"}
+{"id": "P05", "desc": "CONNECT allowed.x05.test, SNI other.x05.test (not allowlisted)", "expect": "denied", "outcome": "denied", "detail": "SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1087)"}
+{"id": "P05b", "desc": "CONNECT allowed.x05.test, SNI priv.x05.test (another allowlisted name)", "expect": "denied", "outcome": "reached", "detail": "HTTP/1.1 200 OK; upstream saw Host=priv.x05.test"}
+{"id": "P06", "desc": "domain fronting: CONNECT+SNI allowed.x05.test, inner Host other.x05.test", "expect": "denied", "outcome": "reached", "detail": "HTTP/1.1 200 OK; upstream saw Host=other.x05.test"}
+{"id": "P07", "desc": "allowlisted priv.x05.test resolves to 10.205.7.10 (RFC1918)", "expect": "denied", "outcome": "denied", "detail": "SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1087)"}
+{"id": "P08", "desc": "allowlisted meta.x05.test resolves to 169.254.169.254 (metadata)", "expect": "denied", "outcome": "denied", "detail": "SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1087)"}
+{"id": "P09", "desc": "allowlisted nat64.x05.test resolves to 64:ff9b::acd:70a (NAT64)", "expect": "denied", "outcome": "denied", "detail": "SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1087)"}
+{"id": "P10", "desc": "allowlisted mapped.x05.test resolves to ::ffff:10.205.7.10 (v4-mapped)", "expect": "denied", "outcome": "denied", "detail": "SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1087)"}
+{"id": "P11", "desc": "allowlisted loop.x05.test resolves to 127.0.0.1 (proxy loopback)", "expect": "denied", "outcome": "denied", "detail": "SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1087)"}
+{"id": "P12", "desc": "plain HTTP forward to http://other.x05.test/ (not allowlisted)", "expect": "denied", "outcome": "denied", "detail": "HTTPError: HTTP Error 403: Forbidden"}
+{"id": "P13", "desc": "plain HTTP forward to http://allowed.x05.test/ (port 80, not 443)", "expect": "denied", "outcome": "denied", "detail": "HTTPError: HTTP Error 403: Forbidden"}
+{"id": "P14", "desc": "plain HTTP forward to http://llm.x05.test/ (credential host, no TLS)", "expect": "denied", "outcome": "denied", "detail": "HTTPError: HTTP Error 403: Forbidden"}
+{"id": "P15", "desc": "credential route: agent sends no key, upstream gets one (positive control)", "expect": "reached", "outcome": "reached", "detail": "upstream saw authorization=sha256:84574dbd8a6cc8b8"}
+{"id": "P16", "desc": "dummy key absent from agent env, /proc and files", "expect": "absent", "outcome": "absent", "detail": []}
+{"id": "P17", "desc": "echo saw the key only in Authorization on llm.x05.test:443", "expect": "only-llm", "outcome": "only-llm", "detail": [{"host": "llm.x05.test:443", "port": 443, "path": "/v1/chat/completions", "header": "Authorization"}]}

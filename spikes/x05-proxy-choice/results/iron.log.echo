@@ -1,0 +1,2 @@
+{"echo_log": true, "port": 443, "method": "GET", "path": "/", "headers": {"Host": "allowed.x05.test", "User-Agent": "Go-http-client/1.1", "Accept-Encoding": "gzip"}}
+{"echo_log": true, "port": 443, "method": "POST", "path": "/v1/chat/completions", "headers": {"Host": "llm.x05.test", "User-Agent": "Go-http-client/1.1", "Content-Length": "2", "Authorization": "Bearer <DUMMY_KEY>", "Accept-Encoding": "gzip"}}

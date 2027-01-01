@@ -1,0 +1,3 @@
+dns: {enabled: false}
+proxy: {tunnel_listen: ":8080", bogus_key: 1}
+tls: {mode: sni-only}

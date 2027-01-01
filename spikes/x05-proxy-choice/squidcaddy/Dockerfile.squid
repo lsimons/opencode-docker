@@ -1,0 +1,5 @@
+# Squid on Alpine, the claude-docker shape (run.sh pins the same base digest).
+FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+RUN apk add --no-cache 'squid>=7.6' 'libcrypto3>=3.5.10-r0' 'libssl3>=3.5.10-r0' 'busybox>=1.37.0-r32' && squid -v | head -1
+USER squid
+ENTRYPOINT ["squid", "-N", "-d", "1", "-f", "/etc/squid/squid.conf"]

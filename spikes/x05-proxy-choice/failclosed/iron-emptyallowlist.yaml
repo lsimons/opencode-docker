@@ -1,0 +1,6 @@
+dns: {enabled: false, upstream_resolver: "198.51.100.53:53"}
+proxy: {tunnel_listen: ":8080", http_listen: "127.0.0.1:8081", https_listen: "127.0.0.1:8444"}
+tls: {mode: mitm, ca_cert: /certs/iron-ca.crt, ca_key: /certs/iron-ca.key}
+transforms:
+  - name: allowlist
+    config: {}

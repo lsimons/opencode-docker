@@ -1,0 +1,4 @@
+{"echo_log": true, "port": 443, "method": "GET", "path": "/", "headers": {"Host": "allowed.x05.test", "Connection": "close"}}
+{"echo_log": true, "port": 443, "method": "GET", "path": "/", "headers": {"Host": "priv.x05.test", "Connection": "close"}}
+{"echo_log": true, "port": 443, "method": "GET", "path": "/", "headers": {"Host": "other.x05.test", "Connection": "close"}}
+{"echo_log": true, "port": 443, "method": "POST", "path": "/v1/chat/completions", "headers": {"Host": "llm.x05.test:443", "User-Agent": "Python-urllib/3.14", "Content-Length": "2", "Accept-Encoding": "identity", "Authorization": "Bearer <DUMMY_KEY>", "Content-Type": "application/x-www-form-urlencoded", "Via": "1.1 Caddy", "X-Forwarded-For": "172.18.0.3", "X-Forwarded-Host": "caddy:8080", "X-Forwarded-Proto": "http"}}

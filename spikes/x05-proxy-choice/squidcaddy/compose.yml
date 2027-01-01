@@ -1,0 +1,31 @@
+name: x05-squidcaddy
+services:
+  squid:
+    build: {context: ., dockerfile: squidcaddy/Dockerfile.squid}
+    image: x05-squid:local
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - ${SQUID_CONF:-./squidcaddy/squid.conf}:/etc/squid/squid.conf:ro
+      - ./.certs:/certs:ro
+    networks: [int, egress, priv, meta, nat64]
+  caddy:
+    image: caddy:2.11.9@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    user: "65534:65534"
+    environment: [LLM_KEY]
+    command: ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
+    dns: [198.51.100.53]
+    volumes:
+      - ${CADDY_CONF:-./squidcaddy/Caddyfile}:/etc/caddy/Caddyfile:ro
+      - ./.certs:/certs:ro
+    networks: [int, egress]
+  agent:
+    environment:
+      PROXY: squid:3128
+      CA_BUNDLE: /certs/upstream-ca.crt
+      LLM_MODE: route
+      LLM_URL: http://caddy:8080/v1/chat/completions
+    volumes:
+      - ./.certs/upstream-ca.crt:/certs/upstream-ca.crt:ro

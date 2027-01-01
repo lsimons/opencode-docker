@@ -1,0 +1,6 @@
+{"echo_log": true, "port": 443, "method": "GET", "path": "/", "headers": {"Host": "allowed.x05.test", "Connection": "close"}}
+{"echo_log": true, "port": 443, "method": "GET", "path": "/", "headers": {"Host": "allowed.x05.test", "Connection": "close"}}
+{"echo_log": true, "port": 443, "method": "GET", "path": "/", "headers": {"Host": "other.x05.test", "Connection": "close"}}
+{"echo_log": true, "port": 80, "method": "GET", "path": "/", "headers": {"Host": "allowed.x05.test", "User-Agent": "Python-urllib/3.14", "Accept-Encoding": "identity"}}
+{"echo_log": true, "port": 80, "method": "GET", "path": "/v1/chat/completions", "headers": {"Host": "llm.x05.test", "User-Agent": "Python-urllib/3.14", "Accept-Encoding": "identity"}}
+{"echo_log": true, "port": 443, "method": "POST", "path": "/v1/chat/completions", "headers": {"Host": "llm.x05.test", "Content-Length": "2", "Connection": "close"}}

@@ -1,0 +1,10 @@
+x05.test:53 {
+    file /etc/coredns/x05.test.zone
+    log
+}
+.:53 {
+    # Nothing else resolves: the spike never reaches the real internet.
+    template ANY ANY {
+        rcode REFUSED
+    }
+}

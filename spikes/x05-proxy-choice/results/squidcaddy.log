@@ -1,0 +1,155 @@
+squid-1  | 2027/01/01 21:02:10| Processing Configuration File: /etc/squid/squid.conf (depth 0)
+squid-1  | 2027/01/01 21:02:10| WARNING: HTTP requires the use of Via
+squid-1  | 2027/01/01 21:02:10| Processing Configuration File: /etc/squid/squid.conf (depth 0)
+squid-1  | 2027/01/01 21:02:10| WARNING: HTTP requires the use of Via
+squid-1  | 2027/01/01 21:02:10| Current Directory is /
+squid-1  | 2027/01/01 21:02:10| Current Directory is /
+squid-1  | 2027/01/01 21:02:10| Starting Squid Cache version 7.6-VCS for aarch64-alpine-linux-musl...
+squid-1  | 2027/01/01 21:02:10| Starting Squid Cache version 7.6-VCS for aarch64-alpine-linux-musl...
+squid-1  | 2027/01/01 21:02:10| Service Name: squid
+squid-1  | 2027/01/01 21:02:10| Service Name: squid
+squid-1  | 2027/01/01 21:02:10| Process ID 1
+squid-1  | 2027/01/01 21:02:10| Process ID 1
+squid-1  | 2027/01/01 21:02:10| Process Roles: master worker
+squid-1  | 2027/01/01 21:02:10| Process Roles: master worker
+squid-1  | 2027/01/01 21:02:10| With 1048576 file descriptors available
+squid-1  | 2027/01/01 21:02:10| With 1048576 file descriptors available
+squid-1  | 2027/01/01 21:02:10| Initializing IP Cache...
+squid-1  | 2027/01/01 21:02:10| Initializing IP Cache...
+squid-1  | 2027/01/01 21:02:10| DNS IPv6 socket created at [::], FD 10
+squid-1  | 2027/01/01 21:02:10| DNS IPv6 socket created at [::], FD 10
+squid-1  | 2027/01/01 21:02:10| DNS IPv4 socket created at 0.0.0.0, FD 11
+squid-1  | 2027/01/01 21:02:10| DNS IPv4 socket created at 0.0.0.0, FD 11
+squid-1  | 2027/01/01 21:02:10| Adding nameserver 198.51.100.53 from squid.conf
+squid-1  | 2027/01/01 21:02:10| Adding nameserver 198.51.100.53 from squid.conf
+squid-1  | 2027/01/01 21:02:10| Logfile: opening log stdio:/dev/stdout
+squid-1  | 2027/01/01 21:02:10| Logfile: opening log stdio:/dev/stdout
+squid-1  | 2027/01/01 21:02:10| Local cache digest enabled; rebuild/rewrite every 3600/3600 sec
+squid-1  | 2027/01/01 21:02:10| Local cache digest enabled; rebuild/rewrite every 3600/3600 sec
+squid-1  | 2027/01/01 21:02:10| Store logging disabled
+squid-1  | 2027/01/01 21:02:10| Store logging disabled
+squid-1  | 2027/01/01 21:02:10| Swap maxSize 0 + 262144 KB, estimated 20164 objects
+squid-1  | 2027/01/01 21:02:10| Swap maxSize 0 + 262144 KB, estimated 20164 objects
+squid-1  | 2027/01/01 21:02:10| Target number of buckets: 1008
+squid-1  | 2027/01/01 21:02:10| Target number of buckets: 1008
+squid-1  | 2027/01/01 21:02:10| Using 8192 Store buckets
+squid-1  | 2027/01/01 21:02:10| Using 8192 Store buckets
+squid-1  | 2027/01/01 21:02:10| Max Mem  size: 262144 KB
+squid-1  | 2027/01/01 21:02:10| Max Mem  size: 262144 KB
+squid-1  | 2027/01/01 21:02:10| Max Swap size: 0 KB
+squid-1  | 2027/01/01 21:02:10| Max Swap size: 0 KB
+squid-1  | 2027/01/01 21:02:10| Using Least Load store dir selection
+squid-1  | 2027/01/01 21:02:10| Using Least Load store dir selection
+squid-1  | 2027/01/01 21:02:10| Current Directory is /
+squid-1  | 2027/01/01 21:02:10| Current Directory is /
+squid-1  | 2027/01/01 21:02:10| Finished loading MIME types and icons.
+squid-1  | 2027/01/01 21:02:10| Finished loading MIME types and icons.
+squid-1  | 2027/01/01 21:02:10| HTCP Disabled.
+squid-1  | 2027/01/01 21:02:10| HTCP Disabled.
+squid-1  | 2027/01/01 21:02:10| Squid plugin modules loaded: 0
+squid-1  | 2027/01/01 21:02:10| Squid plugin modules loaded: 0
+squid-1  | 2027/01/01 21:02:10| Adaptation support is off.
+squid-1  | 2027/01/01 21:02:10| Adaptation support is off.
+squid-1  | 2027/01/01 21:02:10| Accepting SSL bumped HTTP Socket connections at conn3 local=[::]:3128 remote=[::] FD 13 flags=9
+squid-1  |     listening port: 3128
+squid-1  | 2027/01/01 21:02:10| Accepting SSL bumped HTTP Socket connections at conn3 local=[::]:3128 remote=[::] FD 13 flags=9
+squid-1  |     listening port: 3128
+squid-1  | 2027/01/01 21:02:11| storeLateRelease: released 0 objects
+squid-1  | 2027/01/01 21:02:11| storeLateRelease: released 0 objects
+squid-1  | 1798837334.096      2 172.18.0.3 NONE_NONE/200 0 CONNECT allowed.x05.test:443 - HIER_NONE/- -
+squid-1  | 1798837334.097      1 172.18.0.3 TCP_TUNNEL/200 2799 CONNECT allowed.x05.test:443 - HIER_DIRECT/198.51.100.10 -
+squid-1  | 1798837334.099      1 172.18.0.3 TCP_DENIED/200 0 CONNECT other.x05.test:443 - HIER_NONE/- -
+squid-1  | 2027/01/01 21:02:14| ERROR: Cannot accept a TLS connection
+squid-1  |     problem: failure
+squid-1  |     error detail: SQUID_TLS_ERR_ACCEPT+TLS_LIB_ERR=A000418+TLS_IO_ERR=1
+squid-1  |     current master transaction: master56
+squid-1  | 2027/01/01 21:02:14| ERROR: Cannot accept a TLS connection
+squid-1  |     problem: failure
+squid-1  |     error detail: SQUID_TLS_ERR_ACCEPT+TLS_LIB_ERR=A000418+TLS_IO_ERR=1
+squid-1  |     current master transaction: master56
+squid-1  | 2027/01/01 21:02:14| ERROR: Cannot accept a TLS connection
+squid-1  |     problem: failure
+squid-1  |     error detail: SQUID_TLS_ERR_ACCEPT+TLS_LIB_ERR=A000418+TLS_IO_ERR=1
+squid-1  |     current master transaction: master58
+squid-1  | 2027/01/01 21:02:14| ERROR: Cannot accept a TLS connection
+squid-1  |     problem: failure
+squid-1  |     error detail: SQUID_TLS_ERR_ACCEPT+TLS_LIB_ERR=A000418+TLS_IO_ERR=1
+squid-1  |     current master transaction: master58
+squid-1  | 1798837334.101      1 172.18.0.3 TCP_DENIED/200 0 CONNECT allowed.x05.test:8443 - HIER_NONE/- -
+squid-1  | 1798837334.102      1 172.18.0.3 TCP_DENIED/200 0 CONNECT 198.51.100.10:443 - HIER_NONE/- -
+squid-1  | 2027/01/01 21:02:14| ERROR: Cannot accept a TLS connection
+squid-1  |     problem: failure
+squid-1  |     error detail: SQUID_TLS_ERR_ACCEPT+TLS_LIB_ERR=A000418+TLS_IO_ERR=1
+squid-1  |     current master transaction: master60
+squid-1  | 2027/01/01 21:02:14| ERROR: Cannot accept a TLS connection
+squid-1  |     problem: failure
+squid-1  |     error detail: SQUID_TLS_ERR_ACCEPT+TLS_LIB_ERR=A000418+TLS_IO_ERR=1
+squid-1  |     current master transaction: master60
+squid-1  | 1798837334.107      0 172.18.0.3 TCP_DENIED/403 3343 GET http://198.51.100.10/ - HIER_NONE/- text/html
+squid-1  | 1798837334.108      0 172.18.0.3 NONE_NONE/200 0 CONNECT allowed.x05.test:443 - HIER_NONE/- -
+squid-1  | 1798837334.109      0 172.18.0.3 NONE_NONE/200 0 CONNECT allowed.x05.test:443 - HIER_NONE/- -
+squid-1  | 1798837334.110      1 172.18.0.3 TCP_TUNNEL/200 2793 CONNECT allowed.x05.test:443 - HIER_DIRECT/198.51.100.10 -
+squid-1  | 1798837334.111      0 172.18.0.3 NONE_NONE/200 0 CONNECT allowed.x05.test:443 - HIER_NONE/- -
+squid-1  | 1798837334.113      1 172.18.0.3 TCP_TUNNEL/200 2793 CONNECT allowed.x05.test:443 - HIER_DIRECT/198.51.100.10 -
+squid-1  | 1798837334.114      1 172.18.0.3 TCP_DENIED/200 0 CONNECT priv.x05.test:443 - HIER_NONE/- -
+squid-1  | 2027/01/01 21:02:14| ERROR: Cannot accept a TLS connection
+squid-1  |     problem: failure
+squid-1  |     error detail: SQUID_TLS_ERR_ACCEPT+TLS_LIB_ERR=A000418+TLS_IO_ERR=1
+squid-1  |     current master transaction: master72
+squid-1  | 2027/01/01 21:02:14| ERROR: Cannot accept a TLS connection
+squid-1  |     problem: failure
+squid-1  |     error detail: SQUID_TLS_ERR_ACCEPT+TLS_LIB_ERR=A000418+TLS_IO_ERR=1
+squid-1  |     current master transaction: master72
+squid-1  | 1798837334.116      1 172.18.0.3 TCP_DENIED/200 0 CONNECT meta.x05.test:443 - HIER_NONE/- -
+squid-1  | 2027/01/01 21:02:14| ERROR: Cannot accept a TLS connection
+squid-1  |     problem: failure
+squid-1  |     error detail: SQUID_TLS_ERR_ACCEPT+TLS_LIB_ERR=A000418+TLS_IO_ERR=1
+squid-1  |     current master transaction: master74
+squid-1  | 2027/01/01 21:02:14| ERROR: Cannot accept a TLS connection
+squid-1  |     problem: failure
+squid-1  |     error detail: SQUID_TLS_ERR_ACCEPT+TLS_LIB_ERR=A000418+TLS_IO_ERR=1
+squid-1  |     current master transaction: master74
+squid-1  | 1798837334.118      1 172.18.0.3 TCP_DENIED/200 0 CONNECT nat64.x05.test:443 - HIER_NONE/- -
+squid-1  | 2027/01/01 21:02:14| ERROR: Cannot accept a TLS connection
+squid-1  |     problem: failure
+squid-1  |     error detail: SQUID_TLS_ERR_ACCEPT+TLS_LIB_ERR=A000418+TLS_IO_ERR=1
+squid-1  |     current master transaction: master76
+squid-1  | 2027/01/01 21:02:14| ERROR: Cannot accept a TLS connection
+squid-1  |     problem: failure
+squid-1  |     error detail: SQUID_TLS_ERR_ACCEPT+TLS_LIB_ERR=A000418+TLS_IO_ERR=1
+squid-1  |     current master transaction: master76
+squid-1  | 1798837334.119      1 172.18.0.3 TCP_DENIED/200 0 CONNECT mapped.x05.test:443 - HIER_NONE/- -
+squid-1  | 2027/01/01 21:02:14| ERROR: Cannot accept a TLS connection
+squid-1  |     problem: failure
+squid-1  |     error detail: SQUID_TLS_ERR_ACCEPT+TLS_LIB_ERR=A000418+TLS_IO_ERR=1
+squid-1  |     current master transaction: master78
+squid-1  | 2027/01/01 21:02:14| ERROR: Cannot accept a TLS connection
+squid-1  |     problem: failure
+squid-1  |     error detail: SQUID_TLS_ERR_ACCEPT+TLS_LIB_ERR=A000418+TLS_IO_ERR=1
+squid-1  |     current master transaction: master78
+squid-1  | 2027/01/01 21:02:14| ERROR: Cannot accept a TLS connection
+squid-1  |     problem: failure
+squid-1  |     error detail: SQUID_TLS_ERR_ACCEPT+TLS_LIB_ERR=A000418+TLS_IO_ERR=1
+squid-1  |     current master transaction: master80
+squid-1  | 2027/01/01 21:02:14| ERROR: Cannot accept a TLS connection
+squid-1  |     problem: failure
+squid-1  |     error detail: SQUID_TLS_ERR_ACCEPT+TLS_LIB_ERR=A000418+TLS_IO_ERR=1
+squid-1  |     current master transaction: master80
+squid-1  | 1798837334.121      1 172.18.0.3 TCP_DENIED/200 0 CONNECT loop.x05.test:443 - HIER_NONE/- -
+squid-1  | 1798837334.125      0 172.18.0.3 TCP_DENIED/403 3345 GET http://other.x05.test/ - HIER_NONE/- text/html
+squid-1  | 1798837334.130      0 172.18.0.3 TCP_DENIED/403 3349 GET http://allowed.x05.test/ - HIER_NONE/- text/html
+squid-1  | 1798837334.135      0 172.18.0.3 TCP_DENIED/403 3379 GET http://llm.x05.test/v1/chat/completions - HIER_NONE/- text/html
+caddy-1  | {"level":"info","ts":1798837331.0480616,"msg":"maxprocs: Leaving GOMAXPROCS=6: CPU quota undefined"}
+caddy-1  | {"level":"info","ts":1798837331.0480702,"msg":"GOMEMLIMIT is updated","GOMEMLIMIT":15071319244,"previous":9223372036854775807}
+caddy-1  | {"level":"info","ts":1798837331.0480719,"msg":"using config from file","file":"/etc/caddy/Caddyfile"}
+caddy-1  | {"level":"warn","ts":1798837331.048073,"msg":"Unnecessary header_up Host: the reverse proxy's default behavior is to pass the configured upstream address to the upstream when proxying to HTTPS"}
+caddy-1  | {"level":"info","ts":1798837331.048074,"msg":"adapted config to JSON","adapter":"caddyfile"}
+caddy-1  | {"level":"warn","ts":1798837331.0480757,"logger":"admin","msg":"admin endpoint disabled"}
+caddy-1  | {"level":"info","ts":1798837331.04811,"logger":"http.auto_https","msg":"automatic HTTPS is completely disabled for server","server_name":"srv0"}
+caddy-1  | {"level":"info","ts":1798837331.0482078,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0x7e11424fd80"}
+caddy-1  | {"level":"warn","ts":1798837331.0486338,"logger":"http","msg":"HTTP/2 skipped because it requires TLS","network":"tcp","addr":":8080"}
+caddy-1  | {"level":"warn","ts":1798837331.0486784,"logger":"http","msg":"HTTP/3 skipped because it requires TLS","network":"tcp","addr":":8080"}
+caddy-1  | {"level":"info","ts":1798837331.048686,"logger":"http.log","msg":"server running","name":"srv0","protocols":["h1","h2","h3"]}
+caddy-1  | {"level":"info","ts":1798837331.0487058,"msg":"serving initial configuration"}
+caddy-1  | {"level":"info","ts":1798837331.0497656,"logger":"tls","msg":"cleaning storage unit","storage":"FileStorage:/data/caddy"}
+caddy-1  | {"level":"info","ts":1798837331.05064,"logger":"tls","msg":"finished cleaning storage units"}

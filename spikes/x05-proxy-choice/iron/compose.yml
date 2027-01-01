@@ -1,0 +1,23 @@
+name: x05-iron
+services:
+  iron:
+    image: ironsh/iron-proxy:0.69.0@sha256:d85f50305240089df74e4c8a55026dd235da8c3b034bb9739d07d3771abd2aa3
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    user: "65534:65534"
+    environment:
+      LLM_KEY: ${LLM_KEY}
+      SSL_CERT_FILE: /certs/upstream-ca.crt
+    command: ["--config", "/etc/iron-proxy/iron-proxy.yaml"]
+    volumes:
+      - ${IRON_CONF:-./iron/iron-proxy.yaml}:/etc/iron-proxy/iron-proxy.yaml:ro
+      - ./.certs:/certs:ro
+    networks: [int, egress, priv, meta, nat64]
+  agent:
+    environment:
+      PROXY: iron:8080
+      CA_BUNDLE: ${AGENT_CA:-/certs/iron-ca.crt}
+      LLM_MODE: connect
+    volumes:
+      - ./.certs/iron-ca.crt:/certs/iron-ca.crt:ro
+      - ./.certs/upstream-ca.crt:/certs/upstream-ca.crt:ro

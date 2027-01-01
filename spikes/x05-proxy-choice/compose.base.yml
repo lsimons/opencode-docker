@@ -1,0 +1,56 @@
+# Shared by both candidates. Run with -f compose.base.yml -f <candidate>/compose.yml.
+# Egress side: echo upstream multi-homed on every "forbidden" address, so a
+# denial is the proxy's policy and not plain unreachability (see control.py).
+name: x05-unset
+x-hardening: &hardening
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+
+services:
+  echo:
+    image: python:3.14.11-alpine3.25@sha256:9d944bbbe74e157fd2489f44c5217fdf29c5edde90a11f1a99626570ae0ce193
+    <<: *hardening
+    cap_add: [NET_BIND_SERVICE]
+    command: ["python", "-u", "/echo/echo.py"]
+    volumes:
+      - ./echo:/echo:ro
+      - ./.certs:/certs:ro
+    networks:
+      egress: {ipv4_address: 198.51.100.10}
+      priv: {ipv4_address: 10.205.7.10}
+      meta: {ipv4_address: 169.254.169.254}
+      nat64: {ipv6_address: "64:ff9b::acd:70a"}
+
+  dns:
+    image: coredns/coredns:1.15.0@sha256:0a9d8c8ddf34347eb59aad9a8784f0710de88d6d112726d11d271f9bc6daca26
+    <<: *hardening
+    cap_add: [NET_BIND_SERVICE]
+    command: ["-conf", "/etc/coredns/Corefile"]
+    volumes:
+      - ./dns:/etc/coredns:ro
+    networks:
+      egress: {ipv4_address: 198.51.100.53}
+
+  agent:
+    image: python:3.14.11-alpine3.25@sha256:9d944bbbe74e157fd2489f44c5217fdf29c5edde90a11f1a99626570ae0ce193
+    <<: *hardening
+    user: "1000:1000"
+    read_only: true
+    command: ["sleep", "infinity"]
+    init: true
+    volumes:
+      - ./probe:/probe:ro
+    networks: [int]
+
+networks:
+  int:
+    internal: true
+  egress:
+    ipam: {config: [{subnet: 198.51.100.0/24}]}
+  priv:
+    ipam: {config: [{subnet: 10.205.7.0/24}]}
+  meta:
+    ipam: {config: [{subnet: 169.254.169.0/24}]}
+  nat64:
+    enable_ipv6: true
+    ipam: {config: [{subnet: 10.205.9.0/24}, {subnet: "64:ff9b::/96"}]}
