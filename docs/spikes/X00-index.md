@@ -12,7 +12,7 @@ These are milestone M0 of docs/strategy.md.
 | ID | Description | Status |
 |----|-------------|--------|
 | X01-internal-network-model-route | OpenCode on an internal network with only a model route | Open |
-| X02-rex-tty | Rex TTY through `docker compose run` | Open |
+| [X02-rex-tty](X02-rex-tty.md) | Rex TTY through `docker compose run` | Answered: yes, with launcher-owned `detachKeys` |
 | X03-readonly-rootfs-state | Read-only root filesystem with OpenCode state on a volume | Open |
 | [X04-isolated-gateway](X04-isolated-gateway.md) | Host isolation on Rancher Desktop | Answered: yes, with conditions |
 | X05-proxy-choice | Squid + Caddy or iron-proxy | Open |

@@ -235,6 +235,9 @@ Each spike answers one question with a yes or no:
     read-only rootfs, pids/memory limits, `--init`;
   - one persistent state volume and `--ephemeral`;
   - private server mode (the shared OpenCode service disabled);
+  - the terminal attached with `docker compose run --rm`, with a
+    launcher-owned `detachKeys` so OpenCode's `Ctrl+P` isn't swallowed
+    (X02-rex-tty);
   - one session per state volume, refused otherwise;
   - the LiteLLM key fetched from 1Password by the launcher (the dotfiles
     pattern) and held only by the sidecar.
