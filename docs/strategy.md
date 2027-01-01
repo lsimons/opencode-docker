@@ -223,7 +223,7 @@ Each spike answers one question with a yes or no:
 3. A read-only root filesystem plus tmpfs with OpenCode's SQLite state on
    a named volume. Does it work, and is it fast enough? Answered: yes, with
    conditions ([X03](spikes/X03-readonly-rootfs-state.md)): exec on the
-   cache and `TMPDIR` tmpfs or a degraded mode, `--standalone`, and the
+   cache and `TMPDIR` tmpfs (decided 2027-01-01), `--standalone`, and the
    launcher enforces one session per volume.
 4. Is Docker 28+ `gateway_mode_ipv4=isolated` available on Rancher
    Desktop? Is the host reachable any other way?
