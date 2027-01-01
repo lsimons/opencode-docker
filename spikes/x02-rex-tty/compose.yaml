@@ -1,0 +1,13 @@
+name: x02
+services:
+  agent:
+    build: .
+    image: x02-rex-tty:local
+    network_mode: none
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    init: true
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./workspace:/workspace
