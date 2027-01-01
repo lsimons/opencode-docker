@@ -1,0 +1,10 @@
+# Blank issues stay enabled for documentation and chore issues, which
+# have no form of their own. Labels: see .github/labels.yml.
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/lsimons/opencode-docker/security/advisories/new
+    about: Do not open a public issue for a vulnerability or a sandbox escape. Report it privately instead (SECURITY.md).
+  - name: Design and requirements
+    url: https://github.com/lsimons/opencode-docker/blob/main/docs/strategy.md
+    about: Read the strategy and the specs (docs/spec) before proposing a design change.

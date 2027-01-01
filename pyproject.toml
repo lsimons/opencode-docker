@@ -1,0 +1,79 @@
+# Root pyproject.toml acts as the uv workspace root + shared dev-tool config.
+# Each member package under packages/*-py has its own pyproject.toml for
+# build metadata (name, version, dependencies). Shared tools (ruff,
+# basedpyright, pytest) are configured here so every member inherits.
+
+[project]
+name = "opencode-docker-workspace"
+version = "0.0.0"
+description = "Workspace root for opencode-docker"
+requires-python = ">=3.15"
+# Root package has no runtime deps; members declare their own.
+
+[tool.uv.workspace]
+members = ["packages/*-py"]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.8",
+    "basedpyright==1.40.2",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py315"
+extend-exclude = ["packages/*-go"]
+
+[tool.ruff.lint]
+# E/W pycodestyle, F pyflakes, I isort, N pep8-naming, UP pyupgrade,
+# B bugbear, C4 comprehensions, SIM simplify, PTH pathlib,
+# RUF ruff-specific, ANN annotations, PGH pygrep-hooks (coded
+# type-ignore/noqa), BLE blind except, ERA commented-out code,
+# C90 mccabe complexity (default max 10), PT pytest style, RET return
+# statements, PIE misc cleanups, DTZ naive datetimes, A builtin
+# shadowing, PERF perflint, FURB refurb, ARG unused arguments,
+# S bandit security.
+#
+# PTH is the opinionated one: PTH123 bans the builtin `open()` in favour
+# of `Path.open()`. That is a whole-project constraint — drop "PTH" from
+# this list rather than sprinkle `# noqa: PTH123`.
+select = ["E", "F", "I", "W", "N", "UP", "B", "C4", "SIM", "PTH", "RUF",
+          "ANN", "PGH", "BLE", "ERA", "C90", "PT", "RET", "PIE", "DTZ", "A",
+          "PERF", "FURB", "ARG", "S"]
+# S603/S607 flag every subprocess call / bare executable name; pure noise
+# for CLI tools.
+ignore = ["S603", "S607"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests: assert is the point (S101), fixtures/mocks have unused args (ARG),
+# and Any is fine in test helpers (ANN401).
+"packages/*-py/tests/**" = ["S101", "ARG", "ANN401"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["opencode_docker_conformance"]
+
+[tool.basedpyright]
+pythonVersion = "3.15"
+typeCheckingMode = "strict"
+include = ["packages/*-py/src", "packages/*-py/tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["packages"]
+# The 80% floor is enforced by the command that runs (`mise run
+# py:test`), not merely written down.
+addopts = "-v --cov --cov-report=term-missing --cov-fail-under=80 --strict-markers --strict-config"
+python_files = ["test_*.py", "*_test.py"]
+xfail_strict = true
+
+[tool.coverage.run]
+# `packages` (a plain directory), not the `packages/*-py/src` glob used by
+# basedpyright above: coverage.py does not expand globs in `source` — it
+# treats the pattern as a literal path, silently collects nothing, and
+# turns --cov-fail-under into a no-op. Verified.
+source = ["packages"]
+omit = ["*/tests/*"]
+
+[tool.uv]
+exclude-newer = "1 week"

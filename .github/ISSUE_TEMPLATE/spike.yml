@@ -1,0 +1,50 @@
+name: Spike
+description: A throwaway prototype that answers one open question (X* in X00-index).
+title: "X<NN>-<slug>: "
+labels: ["spike", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Spikes are listed in
+        [X00-index](https://github.com/lsimons/opencode-docker/blob/main/docs/spikes/X00-index.md).
+        A spike is throwaway code with a yes/no answer and a written result
+        in `docs/spikes/` before any dependent work starts. Do not build on an
+        unanswered spike. A new open question gets an `X*` number in X00-index in the same change that answers it, or before.
+  - type: input
+    id: spike-id
+    attributes:
+      label: Spike ID
+      description: The `X*` identifier from X00-index, e.g. `X01-internal-network-model-route`.
+      placeholder: X01-internal-network-model-route
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: The yes/no question, as stated in X00-index.
+    validations:
+      required: true
+  - type: textarea
+    id: depends
+    attributes:
+      label: What depends on the answer
+      description: Requirements, specs or work that change if the answer is no.
+    validations:
+      required: true
+  - type: textarea
+    id: approach
+    attributes:
+      label: Approach
+      description: The smallest experiment that answers the question, and what to measure.
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      value: |
+        - [ ] The question has a yes/no answer, with evidence.
+        - [ ] The result is written up in `docs/spikes/X<NN>-<slug>.md` and X00-index points to it.
+        - [ ] Any spec or requirement the answer changes is updated or has its own issue.
+    validations:
+      required: true

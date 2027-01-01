@@ -1,0 +1,43 @@
+name: Bug report
+description: Something in opencode-docker does not work as specified.
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If the agent can get out of the sandbox, reach a host it should
+        not, or see a credential, that is a vulnerability: do not file it
+        here, follow [SECURITY.md](https://github.com/lsimons/opencode-docker/blob/main/SECURITY.md).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The exact `ocd` commands, or the `mise run` task, that show the problem.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: macOS version, Docker engine and version (for example Rancher Desktop 1.x, Docker 29.x), `ocd version`, OpenCode version.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Relevant output. Remove API keys, tokens, private paths and confidential repository content first.
+      render: text
+  - type: input
+    id: spec
+    attributes:
+      label: Spec reference
+      description: The spec, requirement or conformance case this violates, if known (an `S*`, `FR*`, `SEC*` or `C*` ID).

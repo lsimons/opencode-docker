@@ -1,0 +1,151 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Supersede in-flight runs for the same branch/PR; never cancel main, so
+# the main-branch CI history stays complete.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  python:
+    name: Python
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install: true
+          cache: true
+
+      - name: Cache uv dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/uv
+          key: ${{ runner.os }}-uv-${{ hashFiles('uv.lock') }}
+          restore-keys: ${{ runner.os }}-uv-
+
+      # The frozen task, not `py:install`: a pyproject.toml change that
+      # uv.lock does not reflect must fail here rather than be silently
+      # re-resolved on the runner into an unreviewed version set.
+      - name: Install
+        run: mise run py:install-frozen
+
+      - name: Lint
+        run: mise run py:lint
+
+      - name: Typecheck
+        run: mise run py:typecheck
+
+      - name: Test
+        run: mise run py:test
+
+  go:
+    name: Go
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install: true
+          cache: true
+
+      - name: Lint + format check
+        run: mise run go:lint
+
+      - name: Test
+        run: mise run go:test
+
+      - name: Build
+        run: mise run go:build
+
+  vuln:
+    name: Dependency vulnerability scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install: true
+          cache: true
+
+      # Its own job rather than steps in the per-language jobs: this one
+      # fails on a newly published advisory against an unchanged tree, so
+      # it has to be able to go red without implying the code broke.
+      #
+      # Runs the same `mise run vuln` a developer runs — osv-scanner over
+      # every lockfile, govulncheck for the Go toolchain — so there is one
+      # definition of the check rather than two that can drift. No token
+      # needed.
+      - name: Scan every lockfile (osv-scanner + govulncheck)
+        run: mise run vuln
+
+  actions:
+    name: GitHub Actions (lint + audit)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Only the two tools this job needs; installing the whole
+      # toolchain here would cost minutes for a workflow linter.
+      #
+      # Caveat worth knowing before copying this to the other jobs: mise
+      # can auto-install a missing tool when `mise run` reaches for it, so
+      # an `install_args` list that is too narrow shows up as a slower job,
+      # not a failing one. Check the timings, not just the colour.
+      - name: Set up mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install: true
+          install_args: actionlint shellcheck
+          cache: true
+
+      - name: Lint workflows (actionlint + shellcheck)
+        run: mise run gha:lint
+
+      - name: Audit GitHub Actions workflows (zizmor)
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          advanced-security: false
+          # The action's own defaults are version "latest", collect
+          # "default" and inputs ".". Pin the version so a zizmor release
+          # cannot turn CI red on its own, and set collect: all so
+          # nothing zizmor can audit is skipped. Scope inputs to
+          # .github because --collect=all otherwise walks .venv. All three must match
+          # `mise run audit` for that task to be a real local mirror.
+          # Renovate bumps both this version and the mise `zizmor` pin,
+          # with the same 7-day wait, so they land in the same PR.
+          version: "1.33.1"
+          collect: all
+          inputs: .github
