@@ -1,0 +1,39 @@
+timestamp=2027-01-01T18:07:09.277Z level=DEBUG run=23120e7a message="spawning process" command=/usr/local/bin/opencode args="[\"serve\",\"--stdio\",\"--port\",\"0\"]" cwd=/work role=cli
+timestamp=2027-01-01T18:07:09.332Z level=INFO run=a8bf21b9 message="cli starting" version=2.7.0 channel=latest local=false args="[\"serve\",\"--stdio\",\"--port\",\"0\"]" role=cli
+timestamp=2027-01-01T18:07:09.417Z level=INFO run=a8bf21b9 message="database schema bootstrap started" migrations=81 role=server
+timestamp=2027-01-01T18:07:09.425Z level=INFO run=a8bf21b9 message="database schema bootstrap completed" migrations=81 durationMs=8 role=server
+timestamp=2027-01-01T18:07:09.559Z level=INFO run=a8bf21b9 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=96 role=server
+timestamp=2027-01-01T18:07:09.559Z level=INFO run=a8bf21b9 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=96 role=server
+timestamp=2027-01-01T18:07:09.560Z level=INFO run=a8bf21b9 message="watcher started" path=/work type=entries backend=node ignores=0 http.span=97 role=server
+timestamp=2027-01-01T18:07:09.560Z level=INFO run=a8bf21b9 message="watcher started" path=/home/agent type=entries backend=node ignores=0 http.span=97 role=server
+timestamp=2027-01-01T18:07:09.570Z level=INFO run=a8bf21b9 message="watcher started" path=/etc/opencode type=directory backend=inotify ignores=6 http.span=107 role=server
+timestamp=2027-01-01T18:07:09.570Z level=INFO run=a8bf21b9 message="watcher started" path=/home/agent/.config/opencode type=directory backend=inotify ignores=6 http.span=107 role=server
+timestamp=2027-01-01T18:07:09.574Z level=INFO run=a8bf21b9 message="location services booted" directory=/work workspaceID=undefined durationMs=94 http.span=111 role=server
+timestamp=2027-01-01T18:07:09.853Z level=INFO run=a8bf21b9 message="watcher started" path=/home/agent/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T18:07:09.855Z level=INFO run=a8bf21b9 message="watcher started" path=/home/agent/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T18:07:09.856Z level=INFO run=a8bf21b9 message="watcher started" path=/etc/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T18:07:09.857Z level=INFO run=a8bf21b9 message="watcher started" path=/etc/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T18:07:09.859Z level=INFO run=a8bf21b9 message="watcher started" path=/home/agent/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T18:07:09.861Z level=INFO run=a8bf21b9 message="watcher started" path=/work/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T18:07:09.862Z level=INFO run=a8bf21b9 message="watcher started" path=/work/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T18:07:09.920Z level=INFO run=a8bf21b9 message=event event.id=evt_2d26f285e0017DoHZhMwT5Y4jk event.created=1798826829919 event.type=provider.updated event.location.directory=/work event.location.workspaceID=undefined event.data={} http.span=457 role=server
+timestamp=2027-01-01T18:07:09.931Z level=INFO run=a8bf21b9 message=event event.id=evt_2d26f286b001PC3wW94Bb1kBMu event.created=1798826829931 event.type=model.updated event.location.directory=/work event.location.workspaceID=undefined event.data={} http.span=468 role=server
+timestamp=2027-01-01T18:07:09.933Z level=INFO run=a8bf21b9 message=event event.id=evt_2d26f286d001067vXSAELDYceu event.created=1798826829933 event.type=agent.updated event.location.directory=/work event.location.workspaceID=undefined event.data={} http.span=470 role=server
+timestamp=2027-01-01T18:07:09.933Z level=INFO run=a8bf21b9 message=event event.id=evt_2d26f286d002JS2oac1KUGVrQ5 event.created=1798826829933 event.type=command.updated event.location.directory=/work event.location.workspaceID=undefined event.data={} http.span=470 role=server
+[0m
+> build · aws/claude-5-5-haiku
+timestamp=2027-01-01T18:07:10.745Z level=INFO run=a8bf21b9 message="Sent HTTP response" http.span=1149 role=server http.method=GET http.url=/api/event http.status=200
+timestamp=2027-01-01T18:07:10.758Z level=INFO run=a8bf21b9 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2027-01-01T18:07:10.759Z level=INFO run=a8bf21b9 message="watcher stopped" path=/work/CLAUDE.md type=file role=server
+timestamp=2027-01-01T18:07:10.759Z level=INFO run=a8bf21b9 message="watcher stopped" path=/work/AGENTS.md type=file role=server
+timestamp=2027-01-01T18:07:10.759Z level=INFO run=a8bf21b9 message="watcher stopped" path=/home/agent/.config/opencode/AGENTS.md type=file role=server
+timestamp=2027-01-01T18:07:10.759Z level=INFO run=a8bf21b9 message="watcher stopped" path=/home/agent/.config/opencode/skill type=file role=server
+timestamp=2027-01-01T18:07:10.759Z level=INFO run=a8bf21b9 message="watcher stopped" path=/home/agent/.config/opencode/skills type=file role=server
+timestamp=2027-01-01T18:07:10.759Z level=INFO run=a8bf21b9 message="watcher stopped" path=/etc/opencode/skill type=file role=server
+timestamp=2027-01-01T18:07:10.759Z level=INFO run=a8bf21b9 message="watcher stopped" path=/etc/opencode/skills type=file role=server
+timestamp=2027-01-01T18:07:10.778Z level=INFO run=a8bf21b9 message="watcher stopped" path=/etc type=entries http.span=1315 role=server
+timestamp=2027-01-01T18:07:10.779Z level=INFO run=a8bf21b9 message="watcher stopped" path=/ type=entries http.span=1316 role=server
+timestamp=2027-01-01T18:07:10.779Z level=INFO run=a8bf21b9 message="watcher stopped" path=/work type=entries http.span=1316 role=server
+timestamp=2027-01-01T18:07:10.779Z level=INFO run=a8bf21b9 message="watcher stopped" path=/home/agent type=entries http.span=1316 role=server
+timestamp=2027-01-01T18:07:10.779Z level=INFO run=a8bf21b9 message="watcher stopped" path=/etc/opencode type=directory http.span=1316 role=server
+timestamp=2027-01-01T18:07:10.780Z level=INFO run=a8bf21b9 message="watcher stopped" path=/home/agent/.config/opencode type=directory http.span=1317 role=server

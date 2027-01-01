@@ -1,0 +1,45 @@
+timestamp=2027-01-01T18:01:18.670Z level=DEBUG run=a5263dd8 message="spawning process" command=/usr/local/bin/opencode args="[\"serve\",\"--stdio\",\"--port\",\"0\"]" cwd=/work role=cli
+timestamp=2027-01-01T18:01:18.713Z level=INFO run=a6b1c89a message="cli starting" version=2.7.0 channel=latest local=false args="[\"serve\",\"--stdio\",\"--port\",\"0\"]" role=cli
+timestamp=2027-01-01T18:01:18.782Z level=INFO run=a6b1c89a message="database schema bootstrap started" migrations=81 role=server
+timestamp=2027-01-01T18:01:18.791Z level=INFO run=a6b1c89a message="database schema bootstrap completed" migrations=81 durationMs=9 role=server
+timestamp=2027-01-01T18:01:18.841Z level=INFO run=a6b1c89a message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=27 role=server
+timestamp=2027-01-01T18:01:18.841Z level=INFO run=a6b1c89a message="watcher started" path=/ type=entries backend=node ignores=0 http.span=27 role=server
+timestamp=2027-01-01T18:01:18.842Z level=INFO run=a6b1c89a message="watcher started" path=/work type=entries backend=node ignores=0 http.span=28 role=server
+timestamp=2027-01-01T18:01:18.842Z level=INFO run=a6b1c89a message="watcher started" path=/home/agent type=entries backend=node ignores=0 http.span=28 role=server
+timestamp=2027-01-01T18:01:18.842Z level=INFO run=a6b1c89a message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=28 role=server
+timestamp=2027-01-01T18:01:18.850Z level=INFO run=a6b1c89a message="watcher started" path=/etc/opencode type=directory backend=inotify ignores=6 http.span=36 role=server
+timestamp=2027-01-01T18:01:18.850Z level=INFO run=a6b1c89a message="watcher started" path=/home/agent/.config/opencode type=directory backend=inotify ignores=6 http.span=36 role=server
+timestamp=2027-01-01T18:01:18.853Z level=INFO run=a6b1c89a message="location services booted" directory=/work workspaceID=undefined durationMs=25 http.span=39 role=server
+timestamp=2027-01-01T18:01:19.057Z level=INFO run=a6b1c89a message="watcher started" path=/home/agent/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T18:01:19.058Z level=INFO run=a6b1c89a message="watcher started" path=/home/agent/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T18:01:19.059Z level=INFO run=a6b1c89a message="watcher started" path=/etc/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T18:01:19.060Z level=INFO run=a6b1c89a message="watcher started" path=/etc/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T18:01:19.061Z level=INFO run=a6b1c89a message="watcher started" path=/home/agent/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T18:01:19.062Z level=INFO run=a6b1c89a message="watcher started" path=/work/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T18:01:19.062Z level=INFO run=a6b1c89a message="watcher started" path=/work/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T18:01:19.078Z level=INFO run=a6b1c89a message=event event.id=evt_2d269cde6001ME4IUVrcBuKpkt event.created=1798826479078 event.type=provider.updated event.location.directory=/work event.location.workspaceID=undefined event.data={} http.span=264 role=server
+timestamp=2027-01-01T18:01:19.086Z level=INFO run=a6b1c89a message=event event.id=evt_2d269cdee001MjsS5dmZySybTo event.created=1798826479086 event.type=model.updated event.location.directory=/work event.location.workspaceID=undefined event.data={} http.span=272 role=server
+timestamp=2027-01-01T18:01:19.088Z level=INFO run=a6b1c89a message=event event.id=evt_2d269cdf0001NjbPZOgsdHbhlh event.created=1798826479088 event.type=agent.updated event.location.directory=/work event.location.workspaceID=undefined event.data={} http.span=274 role=server
+timestamp=2027-01-01T18:01:19.088Z level=INFO run=a6b1c89a message=event event.id=evt_2d269cdf0002Yz04AQOGzJFNsJ event.created=1798826479088 event.type=command.updated event.location.directory=/work event.location.workspaceID=undefined event.data={} http.span=274 role=server
+timestamp=2027-01-01T18:01:19.224Z level=WARN run=a6b1c89a message="session title generation failed" sessionID=ses_d2d9632f7ffeL0f1wxk01r4wNE model.id=aws/claude-5-5-haiku model.providerID=litelm model.variant=none cause="AI.Error: LiteLLM Virtual Key expected. Received=dumm****-key, expected to start with 'sk-'. (cause: AI.Error.Authentication: LiteLLM Virtual Key expected. Received=dumm****-key, expected to start with 'sk-'.)" role=server
+timestamp=2027-01-01T18:01:19.254Z level=ERROR run=a6b1c89a message="Failed to drain Session" cause="AI.Error: LiteLLM Virtual Key expected. Received=dumm****-key, expected to start with 'sk-'.\n    at POe (/$bunfs/root/chunk-7rz9069s.js:6:7085)\n    at <anonymous> (/$bunfs/root/chunk-7rz9069s.js:6:6802)\n    at SessionStep.attempt (/$bunfs/root/chunk-38pq817q.js:340:14762)\n    at SessionStep.attempt (definition) (/$bunfs/root/chunk-38pq817q.js:340:391)\n    at SessionRunner.runStep (/$bunfs/root/chunk-38pq817q.js:340:12476)\n    at SessionRunner.runStep (definition) (/$bunfs/root/chunk-38pq817q.js:340:13345)\n    at SessionRunner.drain (/$bunfs/root/chunk-38pq817q.js:341:3139)\n    at SessionRunner.drain (definition) (/$bunfs/root/chunk-38pq817q.js:340:9666)\n    at ServerProcess.start (/$bunfs/root/chunk-6zn2nfb2.js:3:7545)\n    at ServerProcess.start (definition) (/$bunfs/root/chunk-xhm1v262.js:217:50393) {\n  [cause]: AI.Error.Authentication: LiteLLM Virtual Key expected. Received=dumm****-key, expected to start with 'sk-'.\n      at Pd (/$bunfs/root/chunk-7rz9069s.js:6:1066)\n      at POe (/$bunfs/root/chunk-7rz9069s.js:6:7096)\n      at <anonymous> (/$bunfs/root/chunk-7rz9069s.js:6:6802)\n}" role=server sessionID=ses_d2d9632f7ffeL0f1wxk01r4wNE
+[0m
+> build · aws/claude-5-5-haiku
+[91m[1mError: [0mLiteLLM Virtual Key expected. Received=dumm****-key, expected to start with 'sk-'.
+timestamp=2027-01-01T18:01:19.263Z level=WARN run=a6b1c89a message="session title generation failed" sessionID=ses_d2d9632f7ffeL0f1wxk01r4wNE model.id=aws/claude-5-5-haiku model.providerID=litelm cause="AI.Error: LiteLLM Virtual Key expected. Received=dumm****-key, expected to start with 'sk-'. (cause: AI.Error.Authentication: LiteLLM Virtual Key expected. Received=dumm****-key, expected to start with 'sk-'.)" role=server
+timestamp=2027-01-01T18:01:19.264Z level=INFO run=a6b1c89a message="Sent HTTP response" http.span=401 role=server http.method=GET http.url=/api/event http.status=200
+timestamp=2027-01-01T18:01:19.271Z level=INFO run=a6b1c89a message="shutdown started" signal=SIGTERM role=cli
+timestamp=2027-01-01T18:01:19.271Z level=INFO run=a6b1c89a message="watcher stopped" path=/work/CLAUDE.md type=file role=server
+timestamp=2027-01-01T18:01:19.271Z level=INFO run=a6b1c89a message="watcher stopped" path=/work/AGENTS.md type=file role=server
+timestamp=2027-01-01T18:01:19.271Z level=INFO run=a6b1c89a message="watcher stopped" path=/home/agent/.config/opencode/AGENTS.md type=file role=server
+timestamp=2027-01-01T18:01:19.272Z level=INFO run=a6b1c89a message="watcher stopped" path=/home/agent/.config/opencode/skill type=file role=server
+timestamp=2027-01-01T18:01:19.272Z level=INFO run=a6b1c89a message="watcher stopped" path=/home/agent/.config/opencode/skills type=file role=server
+timestamp=2027-01-01T18:01:19.272Z level=INFO run=a6b1c89a message="watcher stopped" path=/etc/opencode/skill type=file role=server
+timestamp=2027-01-01T18:01:19.272Z level=INFO run=a6b1c89a message="watcher stopped" path=/etc/opencode/skills type=file role=server
+timestamp=2027-01-01T18:01:19.277Z level=INFO run=a6b1c89a message="watcher stopped" path=/etc type=entries http.span=463 role=server
+timestamp=2027-01-01T18:01:19.278Z level=INFO run=a6b1c89a message="watcher stopped" path=/ type=entries http.span=464 role=server
+timestamp=2027-01-01T18:01:19.278Z level=INFO run=a6b1c89a message="watcher stopped" path=/work type=entries http.span=464 role=server
+timestamp=2027-01-01T18:01:19.278Z level=INFO run=a6b1c89a message="watcher stopped" path=/home/agent type=entries http.span=464 role=server
+timestamp=2027-01-01T18:01:19.278Z level=INFO run=a6b1c89a message="watcher stopped" path=/tmp type=entries http.span=464 role=server
+timestamp=2027-01-01T18:01:19.278Z level=INFO run=a6b1c89a message="watcher stopped" path=/etc/opencode type=directory http.span=464 role=server
+timestamp=2027-01-01T18:01:19.278Z level=INFO run=a6b1c89a message="watcher stopped" path=/home/agent/.config/opencode type=directory http.span=464 role=server

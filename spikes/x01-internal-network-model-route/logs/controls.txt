@@ -1,0 +1,12 @@
+NEG direct https://1.1.1.1                              rc=7
+NEG https://litellm.sbp.ai (DNS)                        rc=6
+NEG https://registry.npmjs.org                          rc=6
+NEG https://models.opencode.ai                          rc=6
+NEG default route present                               rc=1
+POS caddy model route /v1/models (200)                  rc=0
+POS DNS resolves caddy                                  rc=0
+POS chat round-trip in this container                   PONG
+KEY absent from agent env                               absent
+KEY absent from agent /proc/*/environ                   absent
+KEY absent from agent files (home,tmp,etc,work,opt)     absent
+KEY present in caddy env (expected)                     present

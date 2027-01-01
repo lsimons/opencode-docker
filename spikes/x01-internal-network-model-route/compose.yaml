@@ -1,0 +1,38 @@
+name: x01
+networks:
+  int:
+    internal: true
+  egress: {}
+services:
+  caddy:
+    image: caddy:2@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
+    networks: [int, egress]
+    environment:
+      LITELLM_API_KEY: ${LITELLM_API_KEY:?key must come from 1Password at run time}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+  agent:
+    build:
+      context: .
+      args:
+        BAKE_MODELS: ${BAKE_MODELS:-0}
+        BAKE_PLUGIN: ${BAKE_PLUGIN:-}
+    image: x01-agent:${BAKE_MODELS:-0}${BAKE_PLUGIN:+-plugin}
+    networks: [int]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    init: true
+    environment:
+      OPENCODE_CONFIG: /etc/opencode/opencode.json
+    volumes:
+      - ./opencode.json:/etc/opencode/opencode.json:ro
+    command: ["sleep", "infinity"]
+    depends_on: [caddy]
+  # Observer only: shares the agent's netns to log DNS and TCP SYNs.
+  # Has NET_RAW/NET_ADMIN for tcpdump; the agent itself has none.
+  sniff:
+    image: nicolaka/netshoot@sha256:7c6d613e96cbd29bc74f2d1d35035eeb2ec5e7b1cfbbc3277bd697bc3db7b40a
+    network_mode: "service:agent"
+    cap_add: [NET_RAW, NET_ADMIN]
+    command: ["tcpdump", "-i", "any", "-n", "-l", "-A", "udp or (tcp[tcpflags] & tcp-syn != 0 and tcp[tcpflags] & tcp-ack == 0)"]
+    depends_on: [agent]

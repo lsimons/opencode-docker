@@ -1,0 +1,28 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "autoupdate": false,
+  "share": "disabled",
+  "provider": {
+    "litelm": {
+      "npm": "@ai-sdk/openai",
+      "name": "sbp",
+      "options": {
+        "baseURL": "http://caddy:8080/v1",
+        "apiKey": "placeholder-not-a-key"
+      },
+      "models": {
+        "aws/claude-5-5-haiku": {
+          "name": "aws/claude-5-5-haiku",
+          "limit": {
+            "context": 200000,
+            "output": 64000
+          }
+        }
+      }
+    }
+  },
+  "model": "litelm/aws/claude-5-5-haiku",
+  "plugin": [
+    "opencode-wakatime"
+  ]
+}

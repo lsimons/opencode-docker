@@ -1,0 +1,18 @@
+{
+	admin off
+	auto_https off
+}
+:8080 {
+	log {
+		output stdout
+		format json
+	}
+	# Model route: the only upstream. header_up Authorization replaces what the
+	# agent sent (a delete op would run after the set and remove it),
+	# adding the real key. The key is only in this container's env.
+	reverse_proxy https://litellm.sbp.ai {
+		header_up Host litellm.sbp.ai
+		header_up -X-Api-Key
+		header_up Authorization "Bearer {env.LITELLM_API_KEY}"
+	}
+}

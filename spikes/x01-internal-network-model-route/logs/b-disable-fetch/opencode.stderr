@@ -1,0 +1,5 @@
+timestamp=2027-01-01T17:55:01.523Z level=DEBUG run=41b95598 message="spawning process" command=/usr/local/bin/opencode args="[\"serve\",\"--stdio\",\"--port\",\"0\"]" cwd=/work role=cli
+timestamp=2027-01-01T17:55:01.561Z level=INFO run=2ca9f603 message="cli starting" version=2.7.0 channel=latest local=false args="[\"serve\",\"--stdio\",\"--port\",\"0\"]" role=cli
+timestamp=2027-01-01T17:55:01.621Z level=INFO run=2ca9f603 message="database schema bootstrap started" migrations=81 role=server
+timestamp=2027-01-01T17:55:01.628Z level=INFO run=2ca9f603 message="database schema bootstrap completed" migrations=81 durationMs=7 role=server
+
