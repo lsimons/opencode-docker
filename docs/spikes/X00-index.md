@@ -14,7 +14,7 @@ These are milestone M0 of docs/strategy.md.
 | X01-internal-network-model-route | OpenCode on an internal network with only a model route | Open |
 | X02-rex-tty | Rex TTY through `docker compose run` | Open |
 | X03-readonly-rootfs-state | Read-only root filesystem with OpenCode state on a volume | Open |
-| X04-isolated-gateway | Host isolation on Rancher Desktop | Open |
+| [X04-isolated-gateway](X04-isolated-gateway.md) | Host isolation on Rancher Desktop | Answered: yes, with conditions |
 | X05-proxy-choice | Squid + Caddy or iron-proxy | Open |
 
 ## Spikes
@@ -33,6 +33,10 @@ These are milestone M0 of docs/strategy.md.
 - **X04-isolated-gateway: Host isolation on Rancher Desktop.** Is Docker
   28+ `gateway_mode_ipv4=isolated` available on Rancher Desktop, and is
   the host reachable from the agent container any other way?
+  *Answered 2027-01-01 ([X04-isolated-gateway](X04-isolated-gateway.md)):
+  yes, available and honoured. It is required: plain `--internal`
+  exposes the VM at the bridge gateway. IPv6 must stay off on the agent
+  endpoint, or the VM is reachable over link-local.*
 - **X05-proxy-choice: Squid + Caddy or iron-proxy.** Which passes the
   draft proxy conformance cases with less configuration? Squid + Caddy
   is the baseline until this is answered.
