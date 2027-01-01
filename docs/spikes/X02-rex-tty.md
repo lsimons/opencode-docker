@@ -94,3 +94,35 @@ The container ran with no network, all capabilities dropped,
   positive control; detach keys not swallowed (`Ctrl+P` followed by
   `Ctrl+Q` reaches the app); TTY size correct within 1 s.
 - **Strategy.** The launcher design in section 4 doesn't change.
+
+## Terminal security scope
+
+Maintainer decision, 2027-01-01: put basic terminal protections in
+place, but don't aim for complete terminal security at first.
+Wraithbox's S16-terminal-stream is the full design: an allowlist
+filter on every byte the agent writes to the terminal, with counts and
+audit. That filter needs `ocd` to relay the PTY, and
+`docker compose run` doesn't relay it, so it is out of scope for now.
+
+The basics, all possible without a relay:
+
+- **Reset on exit.** After the container exits, `ocd` resets what the
+  agent may have changed: colors, the alternate screen, mouse modes,
+  bracketed paste, focus events, `modifyOtherKeys`, the keypad mode,
+  the cursor and the scroll region. It does not send `ESC c`. The
+  agent can't then hide or fake what `ocd` prints afterwards.
+- **Environment allowlist.** The container gets only `TERM`,
+  `TERM_PROGRAM`, `TERM_PROGRAM_VERSION`, `COLORTERM`, `LANG`,
+  `LC_ALL` and `LC_CTYPE` from the host terminal. It doesn't get
+  `TMUX`, `SSH_*`, `TERMINFO` or other host variables.
+- **Agent text in `ocd`'s own output is escaped.** Control (Cc) and
+  format (Cf) characters, and the Zl and Zp separators, are shown
+  escaped or removed. This covers session names, error messages and
+  anything else the agent influenced.
+
+Accepted for now and recorded in the threat model: the agent can write
+the host clipboard (OSC 52), set the window title, emit hyperlinks,
+and send any other sequence the terminal acts on. Rex's parser is in
+the trust boundary. Clipboard *read* is covered by the conformance
+case above. Adding the stream filter later means moving from
+`compose run` to a PTY relay in `ocd`, and that is a new decision.
