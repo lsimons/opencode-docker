@@ -77,7 +77,11 @@ A; Wraithbox was approach E.
    2027-01-01): a container on an `--internal` network with all
    capabilities dropped has no default route. Direct connections to
    `1.1.1.1` fail, Docker's DNS returns SERVFAIL for external names, and
-   the Lima host gateway is unreachable. So the agent doesn't need
+   the Lima host gateway is unreachable. On a plain `--internal` network
+   the bridge gateway is the Docker VM itself, so the agent network also
+   uses `gateway_mode_ipv4=isolated`, and IPv6 stays off on the agent
+   endpoint. Spike X04-isolated-gateway showed that with both, neither
+   the VM nor the macOS host is reachable. So the agent doesn't need
    `NET_ADMIN`, and there's no window where a firewall hasn't started yet
    and traffic leaks. The risk to watch is the opposite one: a
    Docker/Rancher upgrade that changes this. The conformance suite catches
@@ -147,7 +151,8 @@ registry rewrites. Restate those as behaviour, or drop them.
 ```
 host (macOS)                        Docker VM (Rancher Desktop)
 ┌────────────────────┐   compose   ┌──────────────────────────────────────────┐
-│ ocd (Go binary)    │────────────▶│ net: ocd-<session>-int  (--internal)     │
+│ ocd (Go binary)    │────────────▶│ net: ocd-<session>-int (--internal,      │
+│                    │             │      isolated gateway, no IPv6)          │
 │  • reads policy    │             │  ┌────────────────────┐                  │
 │  • renders compose │             │  │ agent: opencode    │  no caps, non-root│
 │    + proxy config  │             │  │ ro rootfs, tmpfs   │  workspace bind   │
@@ -236,8 +241,9 @@ Each spike answers one question with a yes or no:
 - `.git/hooks` and `.git/config` mounted read-only (upstream
   `multi-workspace-mounts`).
 - Conformance v1:
-  - network: no route, no DNS, no host or metadata access, fails closed
-    when the sidecar stops;
+  - network: no route, no DNS, no host, VM or metadata access, IPv6
+    off, fails closed when the sidecar stops (cases listed in
+    X04-isolated-gateway);
   - credential: key absent from env, files and `/proc`; an echo server
     never sees it;
   - hardening: `CapEff`, `NoNewPrivs`, Seccomp, read-only root.
