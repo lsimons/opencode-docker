@@ -121,6 +121,9 @@ The option is refused on non-internal networks: "gateway mode
   - other Rancher VM types or network modes;
   - Docker Desktop;
   - Linux CI runners.
+
+  The maintainer accepted these as a known limitation on 2027-01-01;
+  the follow-up is issue #8.
 - **Published ports.** A port published by another container was not
   reachable from plain `--internal`, but it timed out rather than being
   refused. That is a side effect of the DNAT path, not a control.
@@ -135,7 +138,8 @@ The option is refused on non-internal networks: "gateway mode
   one hop away.
 - The launcher must not enable IPv6 on the agent network or endpoint.
   It must also refuse to start if the engine reports
-  `EnableIPv6=true` for the agent network (fail closed). If IPv6 is
+  `EnableIPv6=true` for the agent network (fail closed; confirmed by
+  the maintainer on 2027-01-01). If IPv6 is
   ever needed, it requires an `--ipv6` network with both gateway modes
   isolated, and that is a new decision.
 - The launcher must not add `host-gateway` / `host.docker.internal`
@@ -184,4 +188,5 @@ strategy text is corrected in this change.
 
 **Threat model (T\*, M1):** record "a Docker/Rancher upgrade changes
 isolated-mode or IPv6 defaults" as a risk, covered by the startup
-self-test.
+self-test (agreed by the maintainer on 2027-01-01). Record the untested
+engine setups under Gaps as an accepted limitation (#8).
