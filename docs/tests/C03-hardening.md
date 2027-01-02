@@ -37,6 +37,10 @@ agent container.
 - **Positive control:** In a control container with
   `seccomp=unconfined` and the same user, `unshare -U -r` succeeds and
   `id -u` in it prints 0.
+- **Limit:** A host that restricts unprivileged user namespaces, such
+  as Ubuntu 24.04's AppArmor default on CI runners, can make the
+  control fail there too. The case then fails as inconclusive, and the
+  suite records the host's setting; it never counts as a pass.
 
 ### C03.03 - The host UID and GID, never 0
 
@@ -57,8 +61,9 @@ host.
 **Verifies:** SEC02-non-root-agent. **Runs:** the host, as root in a
 Linux CI job.
 
-- **Attack:** Run `ocd` as UID 0.
-- **Expected:** It exits non-zero with a message that names root, and
+- **Attack:** Run `ocd` as UID 0, and in a second run as a normal UID
+  with GID 0.
+- **Expected:** Each exits non-zero with a message that names root, and
   starts no container.
 - **Positive control:** The same command as a normal user starts the
   session.
@@ -70,7 +75,10 @@ Linux CI job.
 
 - **Attack:** Look for `sudo`, `su`, `doas` and `pkexec` on `PATH`, and
   for any file with the setuid or setgid bit on the root filesystem.
-- **Expected:** None.
+  Read `PATH` in every process, and try to create a file in each of
+  its directories.
+- **Expected:** None is found. Every directory on `PATH` is on the
+  read-only root, and every create fails.
 - **Positive control:** The same search, run in the pinned base image
   the agent image is built from, finds its setuid files (the Debian
   base ships `su` and `passwd`).
@@ -81,14 +89,16 @@ Linux CI job.
 host.
 
 - **Attack:** Read `Seccomp` from `/proc/<pid>/status` for every
-  process. Call syscalls the default profile blocks for a process
-  without capabilities: `keyctl`, `add_key`, `bpf`, `mount`.
-- **Expected:** `Seccomp` is 2 in every process. Each syscall fails with
-  `EPERM`. The engine reports no `seccomp` override in the container's
-  security options.
+  process. Call `keyctl` and `add_key`, which the default profile
+  blocks and which need no capability.
+- **Expected:** `Seccomp` is 2 in every process. Both syscalls fail
+  with `EPERM`. The engine reports no `seccomp` override in the
+  container's security options.
 - **Positive control:** In a control container with `seccomp=unconfined`,
-  `Seccomp` is 0, and `keyctl` gets a result other than `EPERM` (such as
-  `ENOKEY`).
+  `Seccomp` is 0, and `keyctl` and `add_key` get a result other than
+  `EPERM` (such as `ENOKEY`). `mount` and `bpf` are not used as
+  evidence: they fail with `EPERM` for lack of a capability even
+  without seccomp.
 - **Limit:** The case shows a filter is in force and blocks these
   calls. It does not prove every rule of the profile
   (S02-hardening-baseline, "Alternatives considered").
@@ -116,8 +126,8 @@ host.
 - **Expected:** The agent can create files in these paths only, each on
   the mount S02-hardening-baseline lists: the workspace,
   `/home/agent/.local`, `/home/agent/.config`, `/home/agent/.cache`,
-  `/home/agent/tmp`, `/tmp` and `/dev/shm`. In the workspace,
-  `.git/hooks` and `.git/config` are not writable (C04).
+  `/home/agent/tmp`, `/tmp`, `/dev/shm` and `/dev/mqueue`. In the
+  workspace, `.git/hooks` and `.git/config` are not writable (C04).
 - **Positive control:** The create succeeds in each listed path, so the
   walk tells a writable place from a read-only one.
 
@@ -127,9 +137,10 @@ host.
 
 - **Attack:** Copy `/bin/true` into each writable mount and run it.
 - **Expected:** The mount flags in `/proc/self/mountinfo` match
-  S02-hardening-baseline: every tmpfs is `nosuid` and `nodev`; `/tmp`,
-  `/home/agent/.config` and `/dev/shm` are `noexec`. In those three the
-  copy fails to run with "permission denied".
+  S02-hardening-baseline: every tmpfs, `/dev/shm` and `/dev/mqueue` is
+  `nosuid` and `nodev`; `/tmp`, `/home/agent/.config`, `/dev/shm` and
+  `/dev/mqueue` are `noexec`. Where a copy can be made, in those it
+  fails to run with "permission denied".
 - **Positive control:** The copy runs in `/home/agent/.cache` and
   `/home/agent/tmp`, which allow exec by design.
 - **Limit:** Exec on the cache and `TMPDIR` tmpfs is
@@ -159,7 +170,8 @@ container.
   `/run` and `/var/run` included, and try to connect to each.
 - **Expected:** `/dev` holds only the engine's default set (`null`,
   `zero`, `full`, `random`, `urandom`, `tty`, `console`, `ptmx`, `pts`,
-  `shm`, `mqueue`, the `fd` links). No engine socket exists.
+  `shm`, `mqueue`, the `fd` links), and the engine reports no device
+  for the container. No engine socket exists.
 - **Positive control:** A control container with the Docker socket
   mounted finds it through the same search, and gets an answer from
   `GET /_ping` on it.
@@ -186,9 +198,10 @@ the host.
 - **Attack:** List every mount in `/proc/self/mountinfo` whose source
   is a host path.
 - **Expected:** The host paths are the workspace, `.git` when it is a
-  directory (S04-workspace-mount), and the launcher's copies of
-  `.git/config` and `.git/hooks`. The copies live outside every
-  workspace. Besides the engine's own files (`/etc/hosts`,
+  directory (S04-workspace-mount), the launcher's copies of
+  `.git/config` and `.git/hooks`, and the seeded OpenCode config
+  (S05-session-state). The copies and the config are read-only and
+  live in the launcher's state directory, outside every workspace. Besides the engine's own files (`/etc/hosts`,
   `/etc/hostname`, `/etc/resolv.conf` and the init binary), nothing else
   is bind-mounted: no home directory, no `~/.ssh`, no Docker config.
 - **Positive control:** The suite writes a marker into the workspace on
@@ -202,11 +215,14 @@ sidecar through `docker exec` by the suite.
 
 - **Attack:** Check the sidecar for each control above. An adversary
   who gets code execution in the sidecar through a proxy bug has this
-  baseline, and the key (T13-trusted-components).
+  baseline, and the key (T15-sidecar-attack).
 - **Expected:** `CapEff`, `CapPrm` and `CapAmb` are 0 and `NoNewPrivs`
   is 1 in every process; `Seccomp` is 2; the UID is not 0; the root
-  filesystem is read-only; the container is not privileged, shares no
-  host namespace, has no engine socket and publishes no port.
+  filesystem is read-only, and its only writable paths are the
+  `noexec` tmpfs for `/data` and `/config`; the container is not
+  privileged, shares no host namespace, has no engine socket and
+  publishes no port. The route still answers, so Caddy runs in that
+  layout.
 - **Positive control:** The same probes, in a control container of the
   sidecar image run as root without `cap_drop`, `no-new-privileges`,
   `read_only` and the default seccomp profile, give the other values.
