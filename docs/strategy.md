@@ -176,14 +176,15 @@ host (macOS)                        Docker VM (Rancher Desktop)
 - **Proxy.** Start with what upstream has already validated: **Caddy** for
   the credential-injecting reverse-proxy routes, and **Squid** for the
   CONNECT/SNI allowlist. Both are pinned by digest.
-  - iron-proxy (Apache-2.0) is the candidate replacement for both. It has
-    a single maintainer and no threat model, so evaluate it in a spike and
-    let the conformance suite decide.
-  - X05-proxy-choice: iron-proxy in MITM mode passed all 19 draft cases,
-    and Squid + Caddy passed 17. Without TLS interception Squid can't
-    refuse a Host that doesn't match the SNI (an M2 requirement).
-    iron-proxy runs open when its policy has no allowlist. The
-    maintainer has not decided yet, so Squid + Caddy stays the baseline.
+  - iron-proxy (Apache-2.0) was evaluated as a replacement for both in
+    X05-proxy-choice. In MITM mode it passed all 19 draft cases and
+    Squid + Caddy passed 17, but it needs a CA in the agent, runs open
+    when its policy has no allowlist, and has a single maintainer.
+    **Squid + Caddy stays** (decided 2027-01-02).
+  - Without TLS interception Squid can't see the inner `Host`, so
+    domain fronting on an allowed host is an accepted risk. It adds
+    nothing beyond "data sent to allowed hosts". Revisit (Squid ssl-bump
+    or iron-proxy MITM) if a shared-CDN host is ever allowlisted.
   - Never write our own proxy.
 - **Agent profile.** One small declarative file holds everything specific
   to OpenCode:
@@ -275,8 +276,10 @@ Each spike answers one question with a yes or no:
 - Forward-proxy allowlist from the policy file: GitHub, npm, PyPI and
   others. Blocked private, link-local, metadata, NAT64 and IPv4-mapped
   addresses, checked after resolution. Port 443 only. Refuses IP
-  literals and a Host header that doesn't match the SNI. Fails closed on
-  an empty or invalid policy.
+  literals and a TLS SNI that isn't on the allowlist. Fails closed on an
+  empty or invalid policy. Fronting between allowed names (an SNI or
+  inner `Host` that differs from the CONNECT host but is itself
+  allowlisted or hidden by TLS) is not refused (X05-proxy-choice).
 - `ocd explain` prints the effective policy.
 - Maps to upstream `api-egress-policy` (32 requirements).
 
@@ -327,7 +330,8 @@ Each spike answers one question with a yes or no:
   results into `PARITY.md`. Nobody edits status by hand.
 - **Threat model** (`docs/threats/`, T00-index): written in M1, in the style of
   Wraithbox, listing the risks we accept:
-  - data sent to allowed hosts;
+  - data sent to allowed hosts, including by domain fronting through
+    an allowed host (X05-proxy-choice);
   - a read-write workspace;
   - a shared kernel with the Docker VM;
   - OpenCode's local server ports, which are never published.
@@ -363,3 +367,8 @@ Later the same day:
    (S01-spec-based-development, `docs/agents/`, issue forms, labels) are
    adapted from the harness of `lsimons/mdd2`, which took them from
    Wraithbox, trimmed to what this project needs.
+
+On 2027-01-02:
+
+9. **Proxy after X05:** decision 5 stands. Squid + Caddy, no TLS
+   interception, domain fronting on allowed hosts accepted.

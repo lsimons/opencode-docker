@@ -14,9 +14,9 @@ advantage on the cases, not just less configuration.
 ## Answer
 
 **iron-proxy in MITM mode passes all 19 cases; Squid + Caddy passes 17.
-That is an advantage on the cases, but it comes with conditions, so the
-choice is left to the maintainer and Squid + Caddy stays the baseline
-until then.**
+That is an advantage on the cases, but it comes with conditions. The
+maintainer chose to keep Squid + Caddy and accept domain fronting
+(2027-01-02, option (b) below).**
 
 - The two cases Squid + Caddy fails are both domain fronting: a TLS SNI
   that differs from the CONNECT target (P05b), and an inner `Host` that
@@ -192,8 +192,11 @@ startup self-test would have to prove that the proxy denies.
 
 ## What it means
 
-- **Strategy decision 5 stays as it is until the maintainer decides.**
-  The options are:
+- **Maintainer decision (2027-01-02): option (b).** Squid + Caddy
+  stays; domain fronting on allowed hosts is an accepted risk, covered
+  by "data sent to allowed hosts". The M2 Host/SNI clause is dropped
+  (strategy decision 9). Revisit with (c) or (a) if a shared-CDN host
+  is ever allowlisted. The options were:
   - **(a) iron-proxy MITM for egress**, under R02 §3's rules plus those
     from this spike: always render an allowlist, set the full deny
     list, set `ports: [443]` on every rule, bind the unused listeners to
