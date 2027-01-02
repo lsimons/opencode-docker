@@ -278,8 +278,11 @@ Each spike answers one question with a yes or no:
   - hardening: `CapEff`, `NoNewPrivs`, Seccomp, read-only root.
 - Self-test gate. CI on Linux, with the same suite run locally on Rancher
   before each release.
-- First specs: `hardening-baseline`, `model-route`, `workspace-mount`,
-  `session-state`.
+- First specs: [S02-hardening-baseline](spec/S02-hardening-baseline.md),
+  [S03-model-route](spec/S03-model-route.md),
+  [S04-workspace-mount](spec/S04-workspace-mount.md) and
+  [S05-session-state](spec/S05-session-state.md). The upstream
+  requirements they cover are in [`parity.yaml`](../parity.yaml).
 
 ### M2 — Allowlisted egress (first daily-usable version)
 

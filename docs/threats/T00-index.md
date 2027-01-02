@@ -84,27 +84,33 @@ Trusting these is itself a risk: T13-trusted-components.
 ## What is protected
 
 Each item is a claim only once its conformance case passes. The cases
-are planned in #14, per area:
+are planned in #14, per area. The requirements are in SEC00-index:
 
-- **Network.** The agent container has no default route and no
-  external DNS. It can't reach the Docker VM, the macOS host, the
-  Docker API or cloud metadata. IPv6 is off on its interface and it
-  can't turn it on. With the sidecar stopped, it reaches nothing. This
-  holds for the tested engine setup only (T07-untested-engines).
-- **Credential.** The LiteLLM key is not in the agent container's
-  environment, files or `/proc`. The sidecar puts the key in one
-  place only, the `Authorization` header to its one upstream, and an
-  echo upstream sees it nowhere else. The route strips LiteLLM's
-  `X-Litellm-Key-*` response headers.
-- **Hardening.** No effective capabilities, `NoNewPrivs` set, seccomp
-  in filter mode, a read-only root filesystem, and the mount flags the
-  `hardening-baseline` spec lists.
-- **Workspace.** `.git/hooks` and `.git/config` of the workspace
-  repository are read-only from inside the agent container. That is
-  all; the rest of the workspace is T03-workspace-host-exec.
-- **Session state.** A second session on a state volume that is in use
-  is refused.
-- **Terminal.** The agent can't read the host clipboard through OSC 52.
+- **Network** (SEC07 to SEC10, SEC14). The agent container has no
+  default route and no external DNS. It can't reach the Docker VM, the
+  macOS host, the Docker API or cloud metadata. IPv6 is off on its
+  interface and it can't turn it on. With the sidecar stopped, it
+  reaches nothing. This holds for the tested engine setup only
+  (T07-untested-engines).
+- **Credential** (SEC11 to SEC13). The LiteLLM key is not in the agent
+  container's environment, files or `/proc`. The sidecar puts the key
+  in one place only, the `Authorization` header to its one upstream,
+  and an echo upstream sees it nowhere else. The route strips
+  LiteLLM's `X-Litellm-Key-*` response headers.
+- **Hardening** (SEC01 to SEC06). No effective capabilities,
+  `NoNewPrivs` set, seccomp in filter mode, a non-root user, a
+  read-only root filesystem, and the mount flags
+  S02-hardening-baseline lists. No host namespace, device, socket,
+  published port or host path beyond the workspace. The sidecar has
+  the same baseline.
+- **Workspace** (SEC15). `.git/hooks` and `.git/config` of the
+  workspace repository are read-only from inside the agent container.
+  That is all; the rest of the workspace is T03-workspace-host-exec.
+- **Session state** (SEC16). A second session on a state volume that
+  is in use is refused.
+- **Terminal** (SEC17, SEC18). The agent container gets only the
+  terminal and locale variables of the host environment. The agent
+  can't read the host clipboard through OSC 52.
 
 ## Accepted risks
 
