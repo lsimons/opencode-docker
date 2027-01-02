@@ -120,11 +120,18 @@ Each is a rule in this design:
 
 ## 3. How "clean room" should be read
 
-Legally, a clean room isn't needed. Upstream is Apache-2.0, so spec text
-and test ideas can be reused with attribution (decision 7 covers how
-that attribution is recorded). As an
-*engineering* choice it's right: new code and new design, no `run.sh`
-reading while designing. The requirements come from:
+Legally, a clean room isn't needed. claude-docker and Wraithbox share
+this project's author and copyright holder, so their text, tests and
+research can be reused freely, with no attribution in specs (decision
+10). As an *engineering* choice it's right: new code and new design, no
+`run.sh` reading while designing.
+
+Wraithbox is reference material, not a requirements source. When
+writing a spec, read the Wraithbox spec for the same area and reuse
+what fits the realistic bar of the threat model. Don't cite it: a
+spec's rationale stands on its own, and the maintainer decides.
+
+The requirements come from:
 
 - **Upstream's 16 base specs** (183 requirements, 584 scenarios).
   - 113 of them are agent-generic.
@@ -372,3 +379,7 @@ On 2027-01-02:
 
 9. **Proxy after X05:** decision 5 stands. Squid + Caddy, no TLS
    interception, domain fronting on allowed hosts accepted.
+10. **Prior art:** reuse claude-docker and Wraithbox freely, without
+    attribution in specs. `parity.yaml` maps claude-docker requirements
+    to measure coverage, not to credit them. Don't record where a
+    requirement or decision came from; the maintainer is the decider.
