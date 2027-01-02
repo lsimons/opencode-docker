@@ -15,7 +15,7 @@ These are milestone M0 of docs/strategy.md.
 | [X02-rex-tty](X02-rex-tty.md) | Rex TTY through `docker compose run` | Answered: yes, with launcher-owned `detachKeys` |
 | [X03-readonly-rootfs-state](X03-readonly-rootfs-state.md) | Read-only root filesystem with OpenCode state on a volume | Answered: yes, with conditions |
 | [X04-isolated-gateway](X04-isolated-gateway.md) | Host isolation on Rancher Desktop | Answered: yes, with conditions |
-| [X05-proxy-choice](X05-proxy-choice.md) | Squid + Caddy or iron-proxy | Answered: iron-proxy MITM 19/19, Squid + Caddy 17/19; choice open, baseline kept |
+| [X05-proxy-choice](X05-proxy-choice.md) | Squid + Caddy or iron-proxy | Answered: iron-proxy MITM 19/19, Squid + Caddy 17/19; Squid + Caddy kept, fronting accepted |
 
 ## Spikes
 
