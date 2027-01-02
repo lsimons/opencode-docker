@@ -338,8 +338,9 @@ Each spike answers one question with a yes or no:
   each with our spec, our conformance case IDs, and a status of `planned`,
   `dropped (reason)` or `claude-only`. A script combines it with the JUnit
   results into `PARITY.md`. Nobody edits status by hand.
-- **Threat model** (`docs/threats/`, T00-index): written in M1, in the style of
-  Wraithbox, listing the risks we accept:
+- **Threat model** ([`docs/threats/`](threats/T00-index.md),
+  T00-index): written in M1. It names the adversary, the assets and
+  the boundaries, and lists the risks we accept, among them:
   - data sent to allowed hosts, including by domain fronting through
     an allowed host (X05-proxy-choice);
   - a read-write workspace;
