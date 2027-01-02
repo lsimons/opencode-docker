@@ -7,8 +7,7 @@ session starts and ends, and how the terminal is attached.
 FR09-private-server, SEC16-one-session-per-volume, FR10-terminal-attach,
 SEC17-terminal-env-allowlist, SEC18-no-clipboard-read,
 FR11-terminal-reset, NFR04-startup-time
-**Tests:** none yet; the session-state and terminal cases are planned
-in #14.
+**Tests:** C05-session-state, C06-terminal
 
 ## Design
 

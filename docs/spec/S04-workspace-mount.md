@@ -5,7 +5,7 @@ of it stays writable, and why.
 
 **Requirements:** FR05-workspace-mount, FR06-workspace-ownership,
 SEC15-read-only-git-config, SEC05-no-host-exposure
-**Tests:** none yet; the workspace cases are planned in #14.
+**Tests:** C04-workspace, C03-hardening (C03.13)
 
 ## Design
 
@@ -64,7 +64,7 @@ The host's copies stay as the user left them.
 - `.git` is mounted on its own as well, so it is a mount point that
   the agent can't rename or remove. Otherwise it could move `.git`
   aside, with the read-only parts inside it, and put a writable one in
-  its place. The conformance case tries exactly that.
+  its place. Conformance case C04.03 tries exactly that.
 - If the copy fails, the launch stops. It never goes on with a copy
   that lacks some hooks, or with no read-only parts.
 - Git in the container can't write its config, so `git config --local`

@@ -83,8 +83,9 @@ Trusting these is itself a risk: T13-trusted-components.
 
 ## What is protected
 
-Each item is a claim only once its conformance case passes. The cases
-are planned in #14, per area. The requirements are in SEC00-index:
+Each item is a claim only once its conformance cases pass. The cases
+are in C00-index, one page per area. The requirements are in
+SEC00-index:
 
 - **Network** (SEC07 to SEC10, SEC14). The agent container has no
   default route and no external DNS. It can't reach the Docker VM, the
@@ -195,7 +196,7 @@ are planned in #14, per area. The requirements are in SEC00-index:
   The basic protections: the launcher resets the terminal modes on
   exit, passes only an allowlist of terminal variables into the
   container, and escapes agent-influenced text in its own output.
-  Clipboard read is a planned conformance case. A filter on the stream
+  Clipboard read is conformance case C06.02. A filter on the stream
   needs a PTY relay in `ocd`, and is a later decision.
 - **T10-exec-tmpfs: Exec on the cache and `TMPDIR` tmpfs.** The
   `XDG_CACHE_HOME` and `TMPDIR` tmpfs mounts allow exec, because
