@@ -120,10 +120,13 @@ Each is a rule in this design:
 
 ## 3. How "clean room" should be read
 
-Legally, a clean room isn't needed. claude-docker and Wraithbox share
-this project's author and copyright holder, so their text, tests and
-research can be reused freely, with no attribution in specs (decision
-10). As an *engineering* choice it's right: new code and new design, no
+Legally, a clean room isn't needed. claude-docker and Wraithbox have
+the same copyright holder (Schuberg Philis) and author as this project,
+so reusing their text, tests and research needs no extra attribution:
+the copyright and authorship are already ours (decision 10). That
+exemption holds only where copyright and author match. Anything else is
+reused under its own license, with the attribution it requires. As an
+*engineering* choice a clean room is right: new code and new design, no
 `run.sh` reading while designing.
 
 Wraithbox is reference material, not a requirements source. When
@@ -379,7 +382,10 @@ On 2027-01-02:
 
 9. **Proxy after X05:** decision 5 stands. Squid + Caddy, no TLS
    interception, domain fronting on allowed hosts accepted.
-10. **Prior art:** reuse claude-docker and Wraithbox freely, without
-    attribution in specs. `parity.yaml` maps claude-docker requirements
-    to measure coverage, not to credit them. Don't record where a
-    requirement or decision came from; the maintainer is the decider.
+10. **Prior art:** claude-docker and Wraithbox share this project's
+    copyright holder and author, so their material is reused without
+    extra attribution. Third-party material is reused only under its
+    license, with the attribution it requires. `parity.yaml` maps
+    claude-docker requirements to measure coverage, not to credit them.
+    Specs don't record which of our own projects a requirement or
+    decision came from; the maintainer is the decider.
