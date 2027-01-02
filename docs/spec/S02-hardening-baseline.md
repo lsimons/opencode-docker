@@ -7,7 +7,7 @@ and the sidecar, in every session.
 SEC03-default-seccomp, SEC04-read-only-root, SEC05-no-host-exposure,
 SEC06-sidecar-hardening, FR01-init-process, NFR02-resource-limits,
 NFR01-apple-silicon-docker
-**Tests:** none yet; the hardening cases are planned in #14.
+**Tests:** C03-hardening
 
 ## Design
 

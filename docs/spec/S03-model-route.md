@@ -8,8 +8,7 @@ SEC09-no-external-dns, SEC10-ipv6-off, SEC11-key-never-in-agent,
 SEC12-key-only-in-authorization, SEC13-no-key-metadata-in-responses,
 SEC14-fail-closed-route, FR02-model-route, FR03-key-from-host,
 FR04-offline-opencode, NFR03-streaming-route
-**Tests:** none yet; the network and credential cases are planned in
-#14.
+**Tests:** C01-network, C02-credential
 
 ## Design
 

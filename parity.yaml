@@ -11,8 +11,13 @@
 #           documents but no spec covers (the hardening baseline).
 #   spec:   our spec (S*) that decides it, or null if no spec does yet.
 #   ours:   our requirements (FR*, NFR*, SEC*) that restate it.
-#   cases:  our conformance cases (C*) that prove it. Empty until the
-#           cases are written (#14).
+#   cases:  our conformance cases (C*) that prove it, by case ID
+#           (C00-index). Empty for a dropped entry, and where no case
+#           proves it yet.
+#   upstream_tests:
+#           the upstream tests the cases port the ideas of, as
+#           "<path>#<function or section>". Empty where the case comes
+#           from a spike or is new.
 #   status: one of
 #             planned            we mean to cover it (the note says when,
 #                                if not M1);
@@ -32,56 +37,67 @@ requirements:
   - id: "docs/security.md#hardening/cap-drop ALL with setup capabilities"
     spec: S02-hardening-baseline
     ours: [SEC01-no-capabilities]
-    cases: []
+    cases: [C03.01]
+    upstream_tests:
+      - "tests/smoke/assert-in-container.sh#check_security"
     status: planned
     note: No capability is added, not even for setup.
 
   - id: "docs/security.md#hardening/no-new-privileges"
     spec: S02-hardening-baseline
     ours: [SEC01-no-capabilities]
-    cases: []
+    cases: [C03.01]
+    upstream_tests:
+      - "tests/smoke/assert-in-container.sh#check_security"
     status: planned
 
   - id: "docs/security.md#hardening/--init"
     spec: S02-hardening-baseline
     ours: [FR01-init-process]
-    cases: []
+    cases: [C03.10]
+    upstream_tests: []
     status: planned
 
   - id: "docs/security.md#hardening/Docker default seccomp profile"
     spec: S02-hardening-baseline
     ours: [SEC03-default-seccomp]
-    cases: []
+    cases: [C03.06, C03.02]
+    upstream_tests: []
     status: planned
 
   - id: "docs/security.md#hardening/start as root, drop to the host user"
     spec: S02-hardening-baseline
     ours: [SEC02-non-root-agent]
     cases: []
+    upstream_tests: []
     status: "dropped (mechanism: the container starts as the host UID, with no root phase)"
 
   - id: "docs/security.md#hardening/root runs with no capabilities"
     spec: S02-hardening-baseline
     ours: [SEC02-non-root-agent]
     cases: []
+    upstream_tests: []
     status: "dropped (ocd refuses to run as root)"
 
   - id: "docs/auth.md#api-egress-lock/proxy runs unprivileged with no capabilities"
     spec: S02-hardening-baseline
     ours: [SEC06-sidecar-hardening]
-    cases: []
+    cases: [C03.14]
+    upstream_tests: []
     status: planned
 
   - id: "docs/usage.md#file-ownership/files owned by the host user"
     spec: S04-workspace-mount
     ours: [FR06-workspace-ownership]
     cases: []
+    upstream_tests: []
     status: planned
 
   - id: "docs/usage.md#file-ownership/volumes chowned on first start"
     spec: S05-session-state
     ours: [FR07-persistent-state]
     cases: []
+    upstream_tests: []
     status: "dropped (mechanism: the image's mount points set the volume's owner)"
 
   # --- Model route (S03) ---
@@ -89,31 +105,39 @@ requirements:
   - id: "api-auth-proxy/Gateway credential is isolated from the agent container"
     spec: S03-model-route
     ours: [SEC11-key-never-in-agent]
-    cases: []
+    cases: [C02.01, C02.02, C02.03]
+    upstream_tests:
+      - "tests/smoke/assert-in-container.sh#check_api"
+      - "tests/smoke/assert-in-container.sh#check_secrets"
     status: planned
 
   - id: "api-auth-proxy/Model traffic is routed through the sidecar"
     spec: S03-model-route
     ours: [FR02-model-route, NFR03-streaming-route]
     cases: []
+    upstream_tests: []
     status: planned
 
   - id: "api-auth-proxy/Gateway credential headers are replaced or dropped"
     spec: S03-model-route
     ours: [SEC12-key-only-in-authorization]
-    cases: []
+    cases: [C02.04, C02.05, C02.06]
+    upstream_tests: []
     status: planned
 
   - id: "api-auth-proxy/Model endpoint proxy fails closed"
     spec: S03-model-route
     ours: [SEC14-fail-closed-route, FR03-key-from-host]
-    cases: []
+    cases: [C01.11, C01.12, C02.08]
+    upstream_tests:
+      - "tests/smoke/egress.sh#endpoints that abort startup"
     status: planned
 
   - id: "api-auth-proxy/Model endpoint requests are logged"
     spec: null
     ours: []
     cases: []
+    upstream_tests: []
     status: planned
     note: M2, with the egress log (S03-model-route, alternatives).
 
@@ -121,6 +145,7 @@ requirements:
     spec: S03-model-route
     ours: [FR02-model-route, FR03-key-from-host]
     cases: []
+    upstream_tests: []
     status: planned
     note: >-
       The route is always on, with no direct mode. The forwarded
@@ -129,33 +154,44 @@ requirements:
   - id: "api-egress-policy/The network is the boundary"
     spec: S03-model-route
     ours: [SEC07-internal-network-only, SEC09-no-external-dns]
-    cases: []
+    cases: [C01.01, C01.02, C01.08]
+    upstream_tests:
+      - "tests/smoke/assert-in-container.sh#check_egress"
     status: planned
 
   - id: "api-egress-policy/--egress-lock routes all network egress through the proxy"
     spec: S03-model-route
     ours: [SEC07-internal-network-only]
-    cases: []
+    cases: [C01.01, C01.02, C01.03]
+    upstream_tests:
+      - "tests/smoke/assert-in-container.sh#check_egress"
     status: planned
     note: Always on, not an opt-in. The forward proxy comes in M2.
 
   - id: "api-egress-policy/Metadata and loopback destinations are denied by resolved address"
     spec: S03-model-route
     ours: [SEC08-host-isolation]
-    cases: []
+    cases: [C01.04, C01.07]
+    upstream_tests:
+      - "tests/smoke/assert-in-container.sh#check_egress"
     status: planned
     note: M1 covers no route to metadata. The proxy's resolved-address checks are M2.
 
   - id: "api-egress-policy/Fail-closed lifecycle"
     spec: S03-model-route
     ours: [SEC14-fail-closed-route]
-    cases: []
+    cases: [C01.11, C01.12]
+    upstream_tests:
+      - "tests/smoke/egress.sh#endpoints that abort startup"
     status: planned
 
   - id: "api-egress-policy/DNS is closed under --egress-allowlist"
     spec: S03-model-route
     ours: [SEC09-no-external-dns]
-    cases: []
+    cases: [C01.08]
+    upstream_tests:
+      - "tests/smoke/assert-in-container.sh#check_egress"
+      - "tests/smoke/egress.sh#DNS probe codes"
     status: planned
     note: Checked by the startup self-test in every session.
 
@@ -163,12 +199,14 @@ requirements:
     spec: S05-session-state
     ours: []
     cases: []
+    upstream_tests: []
     status: planned
 
   - id: "gh-auth-proxy/Sessions are isolated and cleaned up"
     spec: S05-session-state
     ours: []
     cases: []
+    upstream_tests: []
     status: planned
     note: One network and one sidecar per session, removed at its end.
 
@@ -178,6 +216,7 @@ requirements:
     spec: S04-workspace-mount
     ours: [FR05-workspace-mount]
     cases: []
+    upstream_tests: []
     status: planned
     note: One workspace in M1; more than one in M5.
 
@@ -185,6 +224,7 @@ requirements:
     spec: S04-workspace-mount
     ours: [FR05-workspace-mount]
     cases: []
+    upstream_tests: []
     status: planned
     note: >-
       The `:` refusal is mechanism of `docker -v`, and is dropped.
@@ -195,18 +235,23 @@ requirements:
     spec: S04-workspace-mount
     ours: [FR05-workspace-mount]
     cases: []
+    upstream_tests: []
     status: planned
 
   - id: "multi-workspace-mounts/Workspaces mount their physical path"
     spec: S04-workspace-mount
     ours: [FR05-workspace-mount]
     cases: []
+    upstream_tests: []
     status: planned
 
   - id: "multi-workspace-mounts/Nested worktrees portable via a container-only git config overlay"
     spec: S04-workspace-mount
     ours: [SEC15-read-only-git-config, SEC05-no-host-exposure]
-    cases: []
+    cases: [C04.02, C04.06]
+    upstream_tests:
+      - "tests/smoke/assert-in-container.sh#check_git_config_ro"
+      - "tests/smoke/smoke.sh#assert_host"
     status: planned
     note: >-
       The read-only copy of `.git/config` and the no-link reads are M1.
@@ -216,6 +261,7 @@ requirements:
     spec: null
     ours: []
     cases: []
+    upstream_tests: []
     status: planned
     note: M4, with seeded instructions (S04-workspace-mount, alternatives).
 
@@ -223,42 +269,50 @@ requirements:
     spec: S04-workspace-mount
     ours: []
     cases: []
+    upstream_tests: []
     status: planned
 
   - id: "multi-workspace-mounts/Repo hooks are read-only in a session"
     spec: S04-workspace-mount
     ours: [SEC15-read-only-git-config]
-    cases: []
+    cases: [C04.01, C04.03, C04.04]
+    upstream_tests:
+      - "tests/smoke/assert-in-container.sh#check_git_hooks_ro"
     status: planned
 
   - id: "multi-workspace-mounts/The hooks copy follows no symlink"
     spec: S04-workspace-mount
     ours: [SEC05-no-host-exposure]
-    cases: []
+    cases: [C04.06, C04.07]
+    upstream_tests: []
     status: planned
 
   - id: "multi-workspace-mounts/Hook links resolve in the container"
     spec: S04-workspace-mount
     ours: [SEC05-no-host-exposure]
-    cases: []
+    cases: [C04.07]
+    upstream_tests: []
     status: planned
 
   - id: "multi-workspace-mounts/A stage write error stops the hooks copy"
     spec: S04-workspace-mount
     ours: [SEC15-read-only-git-config]
-    cases: []
+    cases: [C04.05]
+    upstream_tests: []
     status: planned
 
   - id: "multi-workspace-mounts/A missing hooks directory is created on the host"
     spec: S04-workspace-mount
     ours: [SEC15-read-only-git-config]
     cases: []
+    upstream_tests: []
     status: planned
 
   - id: "multi-workspace-mounts/The session is told that repo hooks are read-only"
     spec: null
     ours: []
     cases: []
+    upstream_tests: []
     status: planned
     note: M4, with seeded instructions (S04-workspace-mount, alternatives).
 
@@ -268,52 +322,62 @@ requirements:
     spec: S05-session-state
     ours: [FR07-persistent-state]
     cases: []
+    upstream_tests: []
     status: planned
 
   - id: "persistent-session-storage/Single shared store across workspaces"
     spec: S05-session-state
     ours: [FR07-persistent-state]
     cases: []
+    upstream_tests: []
     status: planned
 
   - id: "persistent-session-storage/Ephemeral mode opts out of persistence"
     spec: S05-session-state
     ours: [FR08-ephemeral-session]
     cases: []
+    upstream_tests: []
     status: planned
 
   - id: "persistent-session-storage/Per-container session records"
     spec: S05-session-state
     ours: []
     cases: []
+    upstream_tests: []
     status: claude-only
 
   - id: "persistent-session-storage/Session registry in the shared volume"
     spec: S05-session-state
     ours: []
     cases: []
+    upstream_tests: []
     status: claude-only
 
   - id: "persistent-session-storage/Session registry expires dead containers"
     spec: S05-session-state
     ours: []
     cases: []
+    upstream_tests: []
     status: claude-only
 
   - id: "persistent-session-storage/Resume guard across containers"
     spec: S05-session-state
     ours: [SEC16-one-session-per-volume]
     cases: []
+    upstream_tests: []
     status: "dropped (superseded: a second session on a volume is refused outright)"
 
   - id: "persistent-session-storage/Resume guard exceptions"
     spec: S05-session-state
     ours: [SEC16-one-session-per-volume]
     cases: []
+    upstream_tests: []
     status: "dropped (superseded: run a second session with --ephemeral)"
 
   - id: "host-config-parity/Forward terminal colour capability"
     spec: S05-session-state
     ours: [SEC17-terminal-env-allowlist]
-    cases: []
+    cases: [C06.01]
+    upstream_tests:
+      - "tests/smoke/smoke.sh#run_container"
     status: planned
