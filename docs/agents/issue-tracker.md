@@ -51,6 +51,21 @@ deleted with `gh label delete <name>`.
 - `parity`: closes a gap against an upstream claude-docker requirement;
   the body names the upstream requirement and the parity matrix entry.
 
+## Milestones
+
+GitHub milestones mirror docs/strategy.md §5: `M0 — Spikes` (closed)
+through `M6 — Switch-over` (V1), plus `Later (post-V1)` for the
+strategy's "Later (not scheduled)" list.
+
+- Put every issue in the milestone whose strategy section covers it.
+  If none does, ask the maintainer rather than guessing.
+- Unscheduled work that passes the bar below goes in `Later (post-V1)`.
+- A milestone that is added, renamed or dropped in the strategy is
+  changed on GitHub in the same change. `gh issue edit --milestone`
+  only finds open milestones by name; use
+  `gh api -X PATCH repos/lsimons/opencode-docker/issues/<n> -F milestone=<number>`
+  for a closed one.
+
 ## A bar for follow-ups
 
 A review finding becomes an issue only if it is a defect in code that
