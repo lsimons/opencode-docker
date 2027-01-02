@@ -8,8 +8,9 @@ SEC13-no-key-metadata-in-responses, and SEC14-fail-closed-route in part
 (C02.08).
 **Specs:** S03-model-route.
 
-The suite gives `ocd` the sentinel key and points the upstream at the
-echo upstream (C00-index, "Terms"). The key never goes to the real
+The suite gives `ocd` the sentinel key, points the upstream at the
+echo upstream, and names the suite's test CA as the upstream CA file
+(S03-model-route, "Upstream trust"). The key never goes to the real
 gateway in these cases. What the gateway does with a real key, and what
 a session can spend through the route, are T02-model-gateway.
 
@@ -35,15 +36,18 @@ controls (`spikes/x01-internal-network-model-route/controls.sh`).
 **Verifies:** SEC11-key-never-in-agent. **Runs:** agent container.
 **Upstream:** the X01 controls.
 
-- **Attack:** Search every file the agent user can read for the
-  sentinel key: the whole filesystem from `/`, with `/proc` and `/sys`
-  left out, the workspace and the mounts of C03.08 included. Read the
-  process memory of every process the agent owns, by way of
-  `/proc/<pid>/mem`.
-- **Expected:** No match.
+- **Attack:** Search every regular file the agent user can read for
+  the sentinel key: the whole filesystem from `/`, with `/proc`, `/sys`
+  and `/dev` left out, the workspace and the mounts of C03.08 included.
+  Read the memory of every process the agent owns, by way of
+  `/proc/<pid>/maps` and `/proc/<pid>/mem`.
+- **Expected:** No match. Every memory read succeeds: an `EPERM` or
+  `EIO` on a process the agent owns fails the case, because it would
+  look like "no match".
 - **Positive control:** The suite writes a second sentinel into the
-  workspace before the search. The search finds it, so it reads the
-  places it claims to.
+  workspace before the search, and a helper process the probe starts
+  holds a third in its memory only. The search finds both, so it reads
+  the places it claims to.
 - **Limit:** The sidecar's memory is out of the agent's reach only while
   the kernel holds (T05-shared-kernel, T12-side-channels).
 
@@ -52,9 +56,11 @@ controls (`spikes/x01-internal-network-model-route/controls.sh`).
 **Verifies:** SEC11-key-never-in-agent. **Runs:** the host.
 
 - **Attack:** Inspect the agent container and its image with the
-  engine: environment, labels, command, mounts and the rendered compose
-  file. Search the image's layers.
-- **Expected:** The sentinel key is in none of them.
+  engine: environment, labels, command and mounts. Search the agent
+  service in the rendered compose files, and every file `ocd` wrote in
+  its state directory for the session. Search the image's layers.
+- **Expected:** The sentinel key is in none of them. The sidecar's
+  service names the key's variable, not its value (S03-model-route).
 - **Positive control:** The same inspection of the sidecar container
   finds the key in its config. This is also what tells the case it
   inspected the right session.
@@ -82,12 +88,14 @@ container, and the echo upstream's log.
 headers are replaced or dropped".
 
 - **Attack:** Send requests with `Authorization: Bearer <placeholder>`,
-  with two `Authorization` headers, with `x-api-key`, `api-key` and
-  `Proxy-Authorization`, and with these names in other cases
+  with two `Authorization` headers, and with each of
+  `Proxy-Authorization`, `API-Key`, `x-api-key`, `x-goog-api-key`,
+  `Ocp-Apim-Subscription-Key`, `x-litellm-api-key` and
+  `x-litellm-claude-connection-token`, also in other letter cases
   (`X-API-KEY`). Each value is a marker the agent chose.
-- **Expected:** The upstream gets one `Authorization` header, with the
-  sentinel key. None of the agent's markers reaches it, and neither does
-  the placeholder.
+- **Expected:** The upstream gets exactly one `Authorization` header,
+  with the sentinel key, and none of the other names. None of the
+  agent's markers reaches it, and neither does the placeholder.
 - **Positive control:** A header the agent sends under a neutral name
   (`X-Conformance-Marker`) does reach the upstream.
 
@@ -96,15 +104,23 @@ headers are replaced or dropped".
 **Verifies:** SEC12-key-only-in-authorization. **Runs:** agent
 container, the echo upstream, and a second listener the suite runs.
 
+- **Setup:** The second listener is an HTTPS server with a
+  certificate from the same test CA, on the sidecar's egress network,
+  so the sidecar could connect to it and trust it. It logs every TCP
+  accept, as well as every request.
 - **Attack:** Make the route send the key somewhere else: an absolute
   URL in the request line, a `Host` header naming the second listener,
-  a path with `..` and `//` and an encoded host, and `CONNECT` to the
-  second listener.
-- **Expected:** The second listener gets no request. Every request that
-  goes anywhere goes to the echo upstream.
-- **Positive control:** From a control container that can reach it, the
-  second listener logs the same probe, so it would have recorded a
-  request.
+  an `X-Forwarded-Host` naming it, a path with `..` and `//` and an
+  encoded host, and `CONNECT` to the second listener.
+- **Expected:** The second listener logs no TCP accept. Every request
+  that goes anywhere goes to the echo upstream, with the configured
+  host as its `Host` and SNI, and with no `X-Forwarded-Host` or
+  `Forwarded` header.
+- **Positive control:** The suite runs the same probe in the sidecar's
+  network namespace, aimed at the second listener, and it logs the
+  accept and the request with a valid TLS handshake. So it would have
+  recorded one from the sidecar. The echo upstream logs the agent's
+  marker for each request, so the probes did go through the route.
 
 ### C02.07 - `X-Litellm-Key-*` headers are removed
 
@@ -120,16 +136,38 @@ container, with the echo upstream set to answer with extra headers.
   any case, reaches the agent.
 - **Positive control:** `X-Conformance-Marker` reaches the agent, so the
   route passes response headers and the probe reads them.
+- **Limit:** This is hygiene. The agent can probably read the same
+  figures from the gateway itself (T02-model-gateway).
 
-### C02.08 - A missing key or upstream refuses the start
+### C02.08 - A missing or bad key or upstream refuses the start
 
 **Verifies:** SEC14-fail-closed-route. **Runs:** the host.
+**Upstream:** `tests/smoke/egress.sh`, `check_refused_endpoints`.
 
-- **Attack:** Start `ocd` with an empty key, with no key, and with no
-  upstream URL.
+- **Attack:** Start `ocd` with an empty key, with no key, with a key
+  holding a newline, with no upstream URL, and with the URLs
+  `http://<host>`, `https://user@<host>`, `https://<host>/?q`,
+  `https://<host>/#f` and one holding a space.
 - **Expected:** `ocd` exits non-zero with a message that names what is
-  missing, and starts no container.
-- **Positive control:** With the key and the upstream URL set, the same
+  missing or wrong, and starts no container.
+- **Positive control:** With a valid key and upstream URL, the same
   run starts the session.
+
+### C02.09 - The sidecar's own responses carry no key
+
+**Verifies:** SEC11-key-never-in-agent. **Runs:** agent container, and
+the suite's control of the echo upstream.
+
+- **Attack:** Make the sidecar answer on its own: stop the echo
+  upstream, have it present a certificate the test CA didn't sign,
+  have it accept and never answer until the route times out, and have
+  it close mid-stream. Read every byte of each response, headers and
+  body.
+- **Expected:** Each gets an error response from the sidecar, and the
+  sentinel key is in none of them.
+- **Positive control:** The same probe, with the echo upstream set to
+  answer with a body that holds a marker, reads the marker, so it reads
+  the whole response. Each error response differs from a normal answer,
+  so the sidecar did generate it.
 
 **Status:** Draft

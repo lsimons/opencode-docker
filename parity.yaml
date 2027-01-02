@@ -71,6 +71,7 @@ requirements:
     cases: []
     upstream_tests: []
     status: "dropped (mechanism: the container starts as the host UID, with no root phase)"
+    note: Whether that works for a UID other than 1000 is spike X06-host-uid.
 
   - id: "docs/security.md#hardening/root runs with no capabilities"
     spec: S02-hardening-baseline
@@ -89,7 +90,7 @@ requirements:
   - id: "docs/usage.md#file-ownership/files owned by the host user"
     spec: S04-workspace-mount
     ours: [FR06-workspace-ownership]
-    cases: []
+    cases: [C03.03]
     upstream_tests: []
     status: planned
 
@@ -105,7 +106,7 @@ requirements:
   - id: "api-auth-proxy/Gateway credential is isolated from the agent container"
     spec: S03-model-route
     ours: [SEC11-key-never-in-agent]
-    cases: [C02.01, C02.02, C02.03]
+    cases: [C02.01, C02.02, C02.03, C02.09]
     upstream_tests:
       - "tests/smoke/assert-in-container.sh#check_api"
       - "tests/smoke/assert-in-container.sh#check_secrets"
@@ -113,10 +114,22 @@ requirements:
 
   - id: "api-auth-proxy/Model traffic is routed through the sidecar"
     spec: S03-model-route
-    ours: [FR02-model-route, NFR03-streaming-route]
+    ours: [FR02-model-route, NFR03-streaming-route, SEC12-key-only-in-authorization]
+    cases: [C02.06]
+    upstream_tests: []
+    status: planned
+    note: The upstream Host and SNI are pinned to the configured host.
+
+  - id: "api-auth-proxy/Gateway CA is trusted by the sidecar"
+    spec: S03-model-route
+    ours: [FR02-model-route]
     cases: []
     upstream_tests: []
     status: planned
+    note: >-
+      The CA goes to the sidecar only, never into the agent container,
+      which has no TLS to the gateway. The suite's echo upstream relies
+      on it (C02).
 
   - id: "api-auth-proxy/Gateway credential headers are replaced or dropped"
     spec: S03-model-route
@@ -130,7 +143,7 @@ requirements:
     ours: [SEC14-fail-closed-route, FR03-key-from-host]
     cases: [C01.11, C01.12, C02.08]
     upstream_tests:
-      - "tests/smoke/egress.sh#endpoints that abort startup"
+      - "tests/smoke/egress.sh#check_refused_endpoints"
     status: planned
 
   - id: "api-auth-proxy/Model endpoint requests are logged"
@@ -153,8 +166,8 @@ requirements:
 
   - id: "api-egress-policy/The network is the boundary"
     spec: S03-model-route
-    ours: [SEC07-internal-network-only, SEC09-no-external-dns]
-    cases: [C01.01, C01.02, C01.08]
+    ours: [SEC07-internal-network-only, SEC09-no-external-dns, SEC16-startup-self-test]
+    cases: [C01.01, C01.02, C01.08, C01.13]
     upstream_tests:
       - "tests/smoke/assert-in-container.sh#check_egress"
     status: planned
@@ -181,8 +194,7 @@ requirements:
     spec: S03-model-route
     ours: [SEC14-fail-closed-route]
     cases: [C01.11, C01.12]
-    upstream_tests:
-      - "tests/smoke/egress.sh#endpoints that abort startup"
+    upstream_tests: []
     status: planned
 
   - id: "api-egress-policy/DNS is closed under --egress-allowlist"
@@ -191,24 +203,61 @@ requirements:
     cases: [C01.08]
     upstream_tests:
       - "tests/smoke/assert-in-container.sh#check_egress"
-      - "tests/smoke/egress.sh#DNS probe codes"
+      - "tests/smoke/egress.sh#check_probe_codes"
     status: planned
-    note: Checked by the startup self-test in every session.
+    note: >-
+      Checked by the startup self-test in every session. Whether a
+      query leaves through the engine's resolver is accepted
+      (T16-dns-query-leak).
+
+  - id: "api-egress-policy/Claude Code's endpoint can't be moved by the workspace"
+    spec: S03-model-route
+    ours: []
+    cases: []
+    upstream_tests: []
+    status: claude-only
+    note: >-
+      The OpenCode equivalent, a workspace opencode.json that adds a
+      provider, fails closed in M1 (FR04-offline-opencode). Pinning
+      the provider against project config is planned with the project
+      layer (docs/strategy.md, section 4, "Policy").
 
   - id: "api-egress-policy/Orphaned egress proxies are reaped"
     spec: S05-session-state
-    ours: []
-    cases: []
+    ours: [FR12-session-cleanup]
+    cases: [C05.03]
     upstream_tests: []
     status: planned
 
   - id: "gh-auth-proxy/Sessions are isolated and cleaned up"
     spec: S05-session-state
-    ours: []
-    cases: []
+    ours: [FR12-session-cleanup]
+    cases: [C05.03]
     upstream_tests: []
     status: planned
     note: One network and one sidecar per session, removed at its end.
+
+  - id: "gh-auth-proxy/Orphaned sidecars are reaped"
+    spec: S05-session-state
+    ours: [FR12-session-cleanup]
+    cases: [C05.03]
+    upstream_tests: []
+    status: planned
+    note: The M1 model-route sidecar, by session labels and the ocd PID.
+
+  - id: "gh-auth-proxy/A stopped sidecar is kept while its session is open"
+    spec: S05-session-state
+    ours: [FR12-session-cleanup]
+    cases: [C05.03]
+    upstream_tests: []
+    status: planned
+
+  - id: "gh-auth-proxy/A sidecar exit during the session is reported"
+    spec: S05-session-state
+    ours: [FR15-sidecar-exit-reported]
+    cases: [C05.03, C01.11]
+    upstream_tests: []
+    status: planned
 
   # --- Workspace mount (S04) ---
 
@@ -228,8 +277,8 @@ requirements:
     status: planned
     note: >-
       The `:` refusal is mechanism of `docker -v`, and is dropped.
-      Empty basenames, the home directory and control characters are
-      refused.
+      Empty basenames and control characters are refused; the home
+      directory is refused by SEC19-no-workspace-over-launcher-files.
 
   - id: "multi-workspace-mounts/First arg is initial cwd"
     spec: S04-workspace-mount
@@ -267,7 +316,7 @@ requirements:
 
   - id: "multi-workspace-mounts/Branches don't try to save tracking"
     spec: S04-workspace-mount
-    ours: []
+    ours: [FR14-git-without-local-config]
     cases: []
     upstream_tests: []
     status: planned
@@ -282,8 +331,8 @@ requirements:
 
   - id: "multi-workspace-mounts/The hooks copy follows no symlink"
     spec: S04-workspace-mount
-    ours: [SEC05-no-host-exposure]
-    cases: [C04.06, C04.07]
+    ours: [SEC05-no-host-exposure, SEC15-read-only-git-config]
+    cases: [C04.06, C04.07, C04.09]
     upstream_tests: []
     status: planned
 
@@ -315,6 +364,26 @@ requirements:
     upstream_tests: []
     status: planned
     note: M4, with seeded instructions (S04-workspace-mount, alternatives).
+
+  - id: "host-config-parity/No session can reach the stage or state folders"
+    spec: S04-workspace-mount
+    ours: [SEC19-no-workspace-over-launcher-files]
+    cases: [C04.08]
+    upstream_tests: []
+    status: planned
+    note: >-
+      Also covers the Docker config directory, whose CLI plugins and
+      credential helper the next ocd runs on the host.
+
+  - id: "container-runtime/In-container git trusts only the workspaces you own"
+    spec: S04-workspace-mount
+    ours: [FR06-workspace-ownership]
+    cases: []
+    upstream_tests: []
+    status: planned
+    note: >-
+      The agent runs as the host UID, so no safe.directory is set.
+      Whether a macOS bind mount shows that UID is spike X06-host-uid.
 
   # --- Session state and the terminal (S05) ---
 
@@ -362,14 +431,14 @@ requirements:
 
   - id: "persistent-session-storage/Resume guard across containers"
     spec: S05-session-state
-    ours: [SEC16-one-session-per-volume]
+    ours: [FR13-one-session-per-volume]
     cases: []
     upstream_tests: []
     status: "dropped (superseded: a second session on a volume is refused outright)"
 
   - id: "persistent-session-storage/Resume guard exceptions"
     spec: S05-session-state
-    ours: [SEC16-one-session-per-volume]
+    ours: [FR13-one-session-per-volume]
     cases: []
     upstream_tests: []
     status: "dropped (superseded: run a second session with --ephemeral)"
@@ -379,5 +448,5 @@ requirements:
     ours: [SEC17-terminal-env-allowlist]
     cases: [C06.01]
     upstream_tests:
-      - "tests/smoke/smoke.sh#run_container"
+      - "tests/bats/run.bats#build_env_args: forwards set opt-in vars by name only"
     status: planned
