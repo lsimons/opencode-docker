@@ -1,0 +1,319 @@
+# Parity matrix: claude-docker requirements mapped to opencode-docker
+# (docs/strategy.md, section 6). It measures coverage, not attribution
+# (decision 10). A script will later combine it with the conformance
+# suite's JUnit results into PARITY.md; until then nothing reads it.
+#
+# upstream:     the claude-docker revision the IDs below were read from.
+#               Its pending changes count as current behaviour.
+# requirements: one entry per upstream requirement our specs touch.
+#   id:     "<openspec capability>/<requirement name>", or
+#           "docs/<file>#<section>/<item>" for behaviour that upstream
+#           documents but no spec covers (the hardening baseline).
+#   spec:   our spec (S*) that decides it, or null if no spec does yet.
+#   ours:   our requirements (FR*, NFR*, SEC*) that restate it.
+#   cases:  our conformance cases (C*) that prove it. Empty until the
+#           cases are written (#14).
+#   status: one of
+#             planned            we mean to cover it (the note says when,
+#                                if not M1);
+#             dropped (reason)   mechanism, or superseded by our design;
+#             claude-only        specific to Claude Code.
+#   note:   optional; how our restatement differs.
+
+upstream:
+  repository: schubergphilis/claude-docker
+  commit: ec6dbb278655dff89faff79de084f02a02bd3ba1
+  pending_changes:
+    - auth-proxy-glab-api
+
+requirements:
+  # --- Hardening baseline (S02); upstream has it in docs only ---
+
+  - id: "docs/security.md#hardening/cap-drop ALL with setup capabilities"
+    spec: S02-hardening-baseline
+    ours: [SEC01-no-capabilities]
+    cases: []
+    status: planned
+    note: No capability is added, not even for setup.
+
+  - id: "docs/security.md#hardening/no-new-privileges"
+    spec: S02-hardening-baseline
+    ours: [SEC01-no-capabilities]
+    cases: []
+    status: planned
+
+  - id: "docs/security.md#hardening/--init"
+    spec: S02-hardening-baseline
+    ours: [FR01-init-process]
+    cases: []
+    status: planned
+
+  - id: "docs/security.md#hardening/Docker default seccomp profile"
+    spec: S02-hardening-baseline
+    ours: [SEC03-default-seccomp]
+    cases: []
+    status: planned
+
+  - id: "docs/security.md#hardening/start as root, drop to the host user"
+    spec: S02-hardening-baseline
+    ours: [SEC02-non-root-agent]
+    cases: []
+    status: "dropped (mechanism: the container starts as the host UID, with no root phase)"
+
+  - id: "docs/security.md#hardening/root runs with no capabilities"
+    spec: S02-hardening-baseline
+    ours: [SEC02-non-root-agent]
+    cases: []
+    status: "dropped (ocd refuses to run as root)"
+
+  - id: "docs/auth.md#api-egress-lock/proxy runs unprivileged with no capabilities"
+    spec: S02-hardening-baseline
+    ours: [SEC06-sidecar-hardening]
+    cases: []
+    status: planned
+
+  - id: "docs/usage.md#file-ownership/files owned by the host user"
+    spec: S04-workspace-mount
+    ours: [FR06-workspace-ownership]
+    cases: []
+    status: planned
+
+  - id: "docs/usage.md#file-ownership/volumes chowned on first start"
+    spec: S05-session-state
+    ours: [FR07-persistent-state]
+    cases: []
+    status: "dropped (mechanism: the image's mount points set the volume's owner)"
+
+  # --- Model route (S03) ---
+
+  - id: "api-auth-proxy/Gateway credential is isolated from the agent container"
+    spec: S03-model-route
+    ours: [SEC11-key-never-in-agent]
+    cases: []
+    status: planned
+
+  - id: "api-auth-proxy/Model traffic is routed through the sidecar"
+    spec: S03-model-route
+    ours: [FR02-model-route, NFR03-streaming-route]
+    cases: []
+    status: planned
+
+  - id: "api-auth-proxy/Gateway credential headers are replaced or dropped"
+    spec: S03-model-route
+    ours: [SEC12-key-only-in-authorization]
+    cases: []
+    status: planned
+
+  - id: "api-auth-proxy/Model endpoint proxy fails closed"
+    spec: S03-model-route
+    ours: [SEC14-fail-closed-route, FR03-key-from-host]
+    cases: []
+    status: planned
+
+  - id: "api-auth-proxy/Model endpoint requests are logged"
+    spec: null
+    ours: []
+    cases: []
+    status: planned
+    note: M2, with the egress log (S03-model-route, alternatives).
+
+  - id: "external-cli-tools/Custom model endpoint opt-in"
+    spec: S03-model-route
+    ours: [FR02-model-route, FR03-key-from-host]
+    cases: []
+    status: planned
+    note: >-
+      The route is always on, with no direct mode. The forwarded
+      ANTHROPIC_* and CLAUDE_CODE_* variables are Claude-only.
+
+  - id: "api-egress-policy/The network is the boundary"
+    spec: S03-model-route
+    ours: [SEC07-internal-network-only, SEC09-no-external-dns]
+    cases: []
+    status: planned
+
+  - id: "api-egress-policy/--egress-lock routes all network egress through the proxy"
+    spec: S03-model-route
+    ours: [SEC07-internal-network-only]
+    cases: []
+    status: planned
+    note: Always on, not an opt-in. The forward proxy comes in M2.
+
+  - id: "api-egress-policy/Metadata and loopback destinations are denied by resolved address"
+    spec: S03-model-route
+    ours: [SEC08-host-isolation]
+    cases: []
+    status: planned
+    note: M1 covers no route to metadata. The proxy's resolved-address checks are M2.
+
+  - id: "api-egress-policy/Fail-closed lifecycle"
+    spec: S03-model-route
+    ours: [SEC14-fail-closed-route]
+    cases: []
+    status: planned
+
+  - id: "api-egress-policy/DNS is closed under --egress-allowlist"
+    spec: S03-model-route
+    ours: [SEC09-no-external-dns]
+    cases: []
+    status: planned
+    note: Checked by the startup self-test in every session.
+
+  - id: "api-egress-policy/Orphaned egress proxies are reaped"
+    spec: S05-session-state
+    ours: []
+    cases: []
+    status: planned
+
+  - id: "gh-auth-proxy/Sessions are isolated and cleaned up"
+    spec: S05-session-state
+    ours: []
+    cases: []
+    status: planned
+    note: One network and one sidecar per session, removed at its end.
+
+  # --- Workspace mount (S04) ---
+
+  - id: "multi-workspace-mounts/Variadic workspace args"
+    spec: S04-workspace-mount
+    ours: [FR05-workspace-mount]
+    cases: []
+    status: planned
+    note: One workspace in M1; more than one in M5.
+
+  - id: "multi-workspace-mounts/Reject only basenames that break `docker -v` parsing"
+    spec: S04-workspace-mount
+    ours: [FR05-workspace-mount]
+    cases: []
+    status: planned
+    note: >-
+      The `:` refusal is mechanism of `docker -v`, and is dropped.
+      Empty basenames, the home directory and control characters are
+      refused.
+
+  - id: "multi-workspace-mounts/First arg is initial cwd"
+    spec: S04-workspace-mount
+    ours: [FR05-workspace-mount]
+    cases: []
+    status: planned
+
+  - id: "multi-workspace-mounts/Workspaces mount their physical path"
+    spec: S04-workspace-mount
+    ours: [FR05-workspace-mount]
+    cases: []
+    status: planned
+
+  - id: "multi-workspace-mounts/Nested worktrees portable via a container-only git config overlay"
+    spec: S04-workspace-mount
+    ours: [SEC15-read-only-git-config, SEC05-no-host-exposure]
+    cases: []
+    status: planned
+    note: >-
+      The read-only copy of `.git/config` and the no-link reads are M1.
+      The relative-worktree settings in the copy are not specified yet.
+
+  - id: "multi-workspace-mounts/The session is told that repo config is read-only"
+    spec: null
+    ours: []
+    cases: []
+    status: planned
+    note: M4, with seeded instructions (S04-workspace-mount, alternatives).
+
+  - id: "multi-workspace-mounts/Branches don't try to save tracking"
+    spec: S04-workspace-mount
+    ours: []
+    cases: []
+    status: planned
+
+  - id: "multi-workspace-mounts/Repo hooks are read-only in a session"
+    spec: S04-workspace-mount
+    ours: [SEC15-read-only-git-config]
+    cases: []
+    status: planned
+
+  - id: "multi-workspace-mounts/The hooks copy follows no symlink"
+    spec: S04-workspace-mount
+    ours: [SEC05-no-host-exposure]
+    cases: []
+    status: planned
+
+  - id: "multi-workspace-mounts/Hook links resolve in the container"
+    spec: S04-workspace-mount
+    ours: [SEC05-no-host-exposure]
+    cases: []
+    status: planned
+
+  - id: "multi-workspace-mounts/A stage write error stops the hooks copy"
+    spec: S04-workspace-mount
+    ours: [SEC15-read-only-git-config]
+    cases: []
+    status: planned
+
+  - id: "multi-workspace-mounts/A missing hooks directory is created on the host"
+    spec: S04-workspace-mount
+    ours: [SEC15-read-only-git-config]
+    cases: []
+    status: planned
+
+  - id: "multi-workspace-mounts/The session is told that repo hooks are read-only"
+    spec: null
+    ours: []
+    cases: []
+    status: planned
+    note: M4, with seeded instructions (S04-workspace-mount, alternatives).
+
+  # --- Session state and the terminal (S05) ---
+
+  - id: "persistent-session-storage/Sessions persist across container runs"
+    spec: S05-session-state
+    ours: [FR07-persistent-state]
+    cases: []
+    status: planned
+
+  - id: "persistent-session-storage/Single shared store across workspaces"
+    spec: S05-session-state
+    ours: [FR07-persistent-state]
+    cases: []
+    status: planned
+
+  - id: "persistent-session-storage/Ephemeral mode opts out of persistence"
+    spec: S05-session-state
+    ours: [FR08-ephemeral-session]
+    cases: []
+    status: planned
+
+  - id: "persistent-session-storage/Per-container session records"
+    spec: S05-session-state
+    ours: []
+    cases: []
+    status: claude-only
+
+  - id: "persistent-session-storage/Session registry in the shared volume"
+    spec: S05-session-state
+    ours: []
+    cases: []
+    status: claude-only
+
+  - id: "persistent-session-storage/Session registry expires dead containers"
+    spec: S05-session-state
+    ours: []
+    cases: []
+    status: claude-only
+
+  - id: "persistent-session-storage/Resume guard across containers"
+    spec: S05-session-state
+    ours: [SEC16-one-session-per-volume]
+    cases: []
+    status: "dropped (superseded: a second session on a volume is refused outright)"
+
+  - id: "persistent-session-storage/Resume guard exceptions"
+    spec: S05-session-state
+    ours: [SEC16-one-session-per-volume]
+    cases: []
+    status: "dropped (superseded: run a second session with --ephemeral)"
+
+  - id: "host-config-parity/Forward terminal colour capability"
+    spec: S05-session-state
+    ours: [SEC17-terminal-env-allowlist]
+    cases: []
+    status: planned
