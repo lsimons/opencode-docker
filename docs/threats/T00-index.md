@@ -10,8 +10,8 @@ is no gVisor, no microVM per session and no policy engine of our own.
 The limits that follow from that are accepted, and listed here.
 
 A control is claimed only when a conformance case proves it
-(C00-index). Anything else is either out of scope or one of the
-accepted risks below. This page covers M1 (docs/strategy.md, section
+(C00-index). Every other way the adversary can reach an asset is one
+of the accepted risks below. This page covers M1 (docs/strategy.md, section
 5) and the M2 egress allowlist where it changes a risk.
 
 | ID | Description | Status |
@@ -26,6 +26,10 @@ accepted risks below. This page covers M1 (docs/strategy.md, section
 | T08-engine-drift | A Docker or Rancher upgrade changes the network defaults | Accepted |
 | T09-terminal-stream | Escape sequences the agent sends to the host terminal | Accepted |
 | T10-exec-tmpfs | Exec on the cache and `TMPDIR` tmpfs | Accepted |
+| T11-resource-exhaustion | The agent exhausts the Docker VM or the host | Accepted |
+| T12-side-channels | Side channels to other containers on the VM | Accepted |
+| T13-trusted-components | A trusted component is compromised | Accepted |
+| T14-output-used-on-host | The user reviews, merges or runs the agent's output | Accepted |
 
 ## Model
 
@@ -58,6 +62,8 @@ T05-shared-kernel.
   as a service. What it sees is T02-model-gateway.
 - The host terminal (Rex) and its escape-sequence parser
   (T09-terminal-stream).
+
+Trusting these is itself a risk: T13-trusted-components.
 
 **Boundaries.**
 
@@ -148,8 +154,9 @@ are planned in #14, per area:
   shares the Docker VM's kernel with the sidecars and every other
   container, and runs on runc. A kernel or runtime escape (for example
   the runc mount-race CVEs of 2025, R02-enforcement-and-verification,
-  section 7) breaks every boundary above. It is out of scope. Keep
-  Rancher Desktop patched. gVisor is a later option, not a plan.
+  section 7) breaks every boundary above. No control here stops it;
+  the risk is accepted. Keep Rancher Desktop patched. gVisor is a
+  later option, not a plan.
 - **T06-opencode-server: OpenCode's own server inside the container.**
   OpenCode runs a local HTTP server, and it has had unauthenticated
   access, XSS and file-read advisories
@@ -190,16 +197,38 @@ are planned in #14, per area:
   (X03-readonly-rootfs-state). The agent can run files it writes there.
   The workspace already allows that, so this adds no capability. `/tmp`
   and `XDG_CONFIG_HOME` stay `noexec`.
-
-## Out of scope
-
-- Denial of service against the Docker VM or the host. The pids and
-  memory limits are hygiene, not a claim.
-- Side channels between containers on the same VM.
-- Compromise of anything listed as trusted: a malicious image at its
-  pinned digest, a malicious OpenCode release, a compromised gateway.
-- What the user does with the agent's output: reviewing, merging or
-  running it.
+- **T11-resource-exhaustion: The agent exhausts the Docker VM or the
+  host.** The agent can use all the CPU it is given, fill the
+  workspace and the state volume, and so fill the VM's disk or the
+  host's. That slows or stops other containers and the host. The pids
+  and memory limits stop a fork bomb or a runaway process from taking
+  the VM down, but they are hygiene, not a claim, and there is no
+  conformance case for them. Stop the session, and remove what it
+  wrote.
+- **T12-side-channels: Side channels to other containers on the VM.**
+  The agent shares CPU caches, memory and the kernel with the sidecars
+  and every other container on the Docker VM. A timing or speculative
+  execution side channel could leak data from them, the key in the
+  sidecar included. Nothing here defends against that. Keep Rancher
+  Desktop patched, and don't run unrelated sensitive workloads on the
+  same VM as a session you don't trust.
+- **T13-trusted-components: A trusted component is compromised.**
+  Everything under "Trusted" above is outside the adversary's reach
+  only while it is sound. A malicious image at its pinned digest, a
+  malicious OpenCode release, a compromised sidecar image, or a
+  compromised gateway or key store breaks the controls above without
+  any escape. Images are pinned by digest and tools are exact-pinned,
+  with a 7-day cooldown before an update (AGENTS.md, "Supply chain"),
+  so a compromise must survive that window and a review. That narrows
+  the risk; it doesn't remove it.
+- **T14-output-used-on-host: The user reviews, merges or runs the
+  agent's output.** The agent's job is to produce code, and the user
+  takes it out of the sandbox: into a commit, a pull request, a
+  release, or a run on the host. Malicious or broken output that
+  survives review runs wherever it lands, with no sandbox around it.
+  T03-workspace-host-exec covers files the host runs without the user
+  choosing to; this covers the output the user chooses to use. Review
+  the agent's output as if a stranger wrote it.
 
 ## If a session is compromised
 
